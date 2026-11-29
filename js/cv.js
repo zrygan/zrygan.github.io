@@ -1,3 +1,5 @@
+import { renderCv } from "./cv_content.js";
+
 window.onscroll = function () { scrollFunction() };
 
 function scrollFunction() {
@@ -64,15 +66,7 @@ window.addEventListener("click", function (e) {
   window.addEventListener('beforeprint', updateFooter);
 })();
 
-// Firefox and Edge require lang on the element itself (not just inherited from <html>)
-// for hyphens:auto to use the correct hyphenation dictionary.
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".entry-label").forEach(el => {
-    if (!el.hasAttribute("lang")) el.setAttribute("lang", "en");
-  });
-});
-
-document.addEventListener("DOMContentLoaded", () => {
+function buildContents() {
   const modalToc = document.querySelector("#modal-toc");
   if (!modalToc) return;
 
@@ -103,4 +97,24 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   modalToc.appendChild(tocList);
-});
+}
+
+async function init() {
+  const container = document.querySelector(".container");
+  try {
+    await renderCv("/content/cv", container);
+  } catch (error) {
+    console.error(error);
+    container.textContent = `Could not load the CV. ${error.message}`;
+    return;
+  }
+
+  buildContents();
+
+  // a link such as #section-3 can only be followed once the section exists
+  if (window.location.hash) {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }
+}
+
+init();

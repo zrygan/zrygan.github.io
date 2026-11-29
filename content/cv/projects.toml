@@ -1,0 +1,61 @@
+[[entry]]
+text = 'A comprehensive list of my projects is available on my GitHub.'
+
+[[entry]]
+date = 'April 2026–May 2026'
+text = '''
+**ginger** [github.com/zrygan/ginger](https://github.com/zrygan/ginger)
+
+Transformer-based G2P for Filipino using Wiktionary data. This project is part of our undergraduate thesis in the MangoCats group.
+
+- Implemented a Transformer-based G2P model for Filipino using PyTorch and Wiktionary data.
+- Achieved a PER of 8.00% and a WER of 29.99% with very little hyperparameter tuning and data augmentation.
+'''
+
+[[entry]]
+date = 'Mar 2026-'
+text = '''
+**pho (🍜)** [https://github.com/Mango-Cats/pho](https://github.com/Mango-Cats/pho)
+
+A Rust library for phonetic similarity. This project is part of our undergraduate thesis in the MangoCats group.
+
+- Designing and building a Rust library implementing string similarity algorithms for phonetic and orthographic string comparison.
+- Implemented a weighted ensemble system that combines algorithm scores, with a genetic algorithm module that learns optimal weights against labeled datasets using configurable loss functions.
+- Includes a CLI tool (phoc) for batch-processing string-pair CSVs into similarity feature matrices, with parallel execution via Rayon and TOML-based per-algorithm configuration.
+'''
+
+[[entry]]
+date = 'Jun 2026'
+text = '''
+**walter** [https://github.com/Mango-Cats/walter](https://github.com/Mango-Cats/walter)
+
+LLM-Assisted LASA Drug Name Dataset Construction. This project is part of our undergraduate thesis in the MangoCats group.
+'''
+
+[[entry]]
+date = 'Aug 2025–'
+text = '''
+**Symbolang** [github.com/zrygan/symbolang](https://github.com/zrygan/symbolang)
+
+Implemented a parser, lexer, and interpreter for a simple emoji-based programming language in Go.
+'''
+
+[[entry]]
+date = 'Feb 2025; Apr 2025–'
+text = '''
+**Raytracer** [github.com/zrygan/Raytracer](https://github.com/zrygan/Raytracer)
+
+Developed a Python-based (rewritten in Rust) project exploring core concepts in two-dimensional ray tracing algorithms, featuring support for simple emitters and absorbers.
+
+Implemented geometric and numerical algorithms—including parametric equations, linear spaces, and trigonometric calculations—to simulate light-object interactions and spatial behavior accurately.
+'''
+
+[[entry]]
+date = 'Mar 2025'
+text = '''
+**Nachos, Chips, &amp; Dips: Crunching Cryptos, Algos, and Symbols**
+
+Planned and hosted a lecture series highlighting real-world applications of Theoretical Computer Science concepts from the Software Technology program.
+
+Led event logistics, coordinated with speakers, and delivered a technical lecture to fellow students.
+'''

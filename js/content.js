@@ -8,7 +8,7 @@ const MONTHS = [
   "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec.",
 ];
 
-async function loadToml(url) {
+export async function loadToml(url) {
   // "no-cache" revalidates, so edits show up without a hard refresh
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
