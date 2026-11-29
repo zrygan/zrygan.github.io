@@ -143,7 +143,7 @@ html, body {
 }
 
 .display-box a {
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   transition: color var(--t-fast);
 }
 .display-box a:hover {
@@ -215,7 +215,7 @@ html, body {
 }
 
 .small-box a {
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   transition: color var(--t-fast);
 }
 .small-box a:hover { color: var(--clr-accent-compl); text-decoration: none; }

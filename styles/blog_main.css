@@ -144,7 +144,7 @@ body {
   font-weight: 500;
   margin-bottom: var(--sp-2);
 }
-.blog-title a { color: var(--clr-accent); transition: color var(--t-fast); }
+.blog-title a { color: var(--clr-accent-light); transition: color var(--t-fast); }
 .blog-title a:hover { color: var(--clr-accent-compl); text-decoration: none; }
 
 .blog-date {
