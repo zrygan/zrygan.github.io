@@ -1,0 +1,10 @@
+title = "Biography"
+body = '''
+Hi! I'm Zhean Robby L. Ganituen, also known as <span class="zrygan">zrygan</span>.
+
+I'm a Computer Science *junior* at [De La Salle University](https://www.dlsu.edu.ph/), Manila.
+
+I am also a tutor and a researcher (click the Academics button).
+
+I split my time between the Philippines and United States. For my current timezone, check whichever timezone is highlighted (colored blue) on the right.
+'''

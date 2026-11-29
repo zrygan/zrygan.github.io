@@ -1,0 +1,9 @@
+# The tabs of the home page, in the order their buttons appear.
+# "all_news" loads content/all_news.toml and its button reads "All News".
+#
+# Inside a tab's file (all optional):
+#   title     : heading of the tab (defaults to the button name)
+#   body      : Markdown (inline HTML also works); keep it in ''' quotes
+#   [[entry]] : date + text, shown as a news table
+
+tabs = ["bio", "code", "contact", "all_news", "academics"]

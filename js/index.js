@@ -1,3 +1,5 @@
+import { renderContent, tabName } from "./content.js";
+
 function updateManilaTime() {
   const manilaTime = new Date().toLocaleTimeString("en-US", {
     timeZone: "Asia/Manila",
@@ -29,22 +31,9 @@ setInterval(updateDetroitTime, 1000);
 updateDetroitTime();
 
 const sectionNav = document.getElementById("section-nav");
-const sectionNodes = Array.from(
-  document.querySelectorAll("#display-box .content > div[id]")
-);
-const sections = Object.fromEntries(sectionNodes.map((section) => [section.id, section]));
-
-function toTitleCaseFromId(id) {
-  return id
-    .split(/[-_\s]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-function getSectionLabel(section) {
-  return toTitleCaseFromId(section.id);
-}
+const contentBox = document.querySelector("#display-box .content");
+let sectionNodes = [];
+let sections = {};
 
 function renderSectionButtons() {
   if (!sectionNav) {
@@ -57,14 +46,10 @@ function renderSectionButtons() {
     button.type = "button";
     button.className = "btn";
     button.dataset.target = section.id;
-    button.textContent = getSectionLabel(section);
+    button.textContent = tabName(section.id);
     sectionNav.appendChild(button);
   });
 }
-
-renderSectionButtons();
-
-const buttons = sectionNav ? sectionNav.querySelectorAll(".btn") : document.querySelectorAll(".btn");
 
 const displayBox = document.getElementById("display-box");
 
@@ -93,10 +78,11 @@ function openSection(targetId, updateHash = true) {
   }
 }
 
-buttons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    openSection(btn.getAttribute("data-target"));
-  });
+sectionNav.addEventListener("click", (event) => {
+  const button = event.target.closest(".btn");
+  if (button) {
+    openSection(button.dataset.target);
+  }
 });
 
 function openSectionFromHash() {
@@ -106,5 +92,30 @@ function openSectionFromHash() {
   }
 }
 
-openSectionFromHash();
-window.addEventListener("hashchange", openSectionFromHash);
+// MathJax is loaded only after the content exists, so it typesets all of it
+function loadMathJax() {
+  const script = document.createElement("script");
+  script.id = "MathJax-script";
+  script.async = true;
+  script.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
+  document.body.appendChild(script);
+}
+
+async function init() {
+  try {
+    sectionNodes = await renderContent("/content", contentBox);
+  } catch (error) {
+    console.error(error);
+    contentBox.textContent = `Could not load the page content. ${error.message}`;
+    displayBox.classList.remove("empty");
+    return;
+  }
+
+  sections = Object.fromEntries(sectionNodes.map((section) => [section.id, section]));
+  renderSectionButtons();
+  openSectionFromHash();
+  window.addEventListener("hashchange", openSectionFromHash);
+  loadMathJax();
+}
+
+init();

@@ -1,0 +1,18 @@
+title = "Programming"
+body = '''
+For my interests and current project go to [Academics](#academics)
+
+I regularly work with Rust, Python, and OCaml, but I also have worked on C, C++, Go, and Java.
+
+You can check out my programming projects on my [GitHub](https://github.com/zrygan) profile.
+
+Here are some of my best projects: [Raytracer](https://github.com/zrygan/Raytracer), [Symbolang](https://github.com/zrygan/Symbolang), and a Error Checking for Tagalog and Bikol Language ([repository](https://github.com/zrygan/LanguageTool-Case-Study), [paper](https://ieeexplore.ieee.org/abstract/document/11385074)).
+
+## Competitive Programming
+
+I have experience with competitive programming and have participated in contests, though I no longer compete actively.
+
+For competitive programming resources, I maintain a [GitHub repository](https://github.com/zrygan/CompetitiveProgramming). You can also find my profiles on [Kattis](https://open.kattis.com/users/zrygan) and [Codeforces](https://codeforces.com/profile/zrygan) but these are most likely empty!
+
+*Sadly/Thankfully* I don't do much programming these days, as I focus more on research.
+'''

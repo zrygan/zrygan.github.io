@@ -1,0 +1,36 @@
+title = "Academics"
+body = '''
+## Research Interests
+
+Lately, I have been exploring the following.
+
+1. **Parallel algorithms**: their implementations and applications, and the programming languages that support them.
+2. **Machine learning (theory)**: the bounds of machine learning algorithms.
+3. **Computational linguistics**: the computational complexity of Filipino, phonetic algorithms for Filipino, and machine learning techniques. I belong to a group being advised by [Nathaniel Oco](https://scholar.google.com/citations?user=kQ_FVr4AAAAJ&hl=en), also see our [GitHub organization](https://github.com/Mango-Cats).
+
+In general, I enjoy anything that floats around **Theoretical Computer Science**, especially when they intersect with real-world applications or other fields.
+
+## Blog
+
+I also write a blog called [\\( \\forall i \\in \\textbf{KB} \\)](/pages/blogs.html), where I discuss topics in theoretical computer science in a casual, "unserious" tone.
+
+## Tutoring
+
+I'm a tutor and currently serve as the Associate Vice President for Activities at my university's Peer Tutors' Society.
+
+I primarily tutor theoretical subjects:
+
+- Discrete Mathematics
+- Introduction to Data Structures and Algorithms
+- Design and Analysis of Algorithms
+- Theory of Computation
+- Programming Language Theory
+
+As well as C and Java programming.
+
+---
+
+See my [CV](/pages/cv.html).
+
+Also see my [ORCID](https://orcid.org/0009-0002-3266-5384) and my [Google Scholar](https://scholar.google.com/citations?user=tGIiReAAAAAJ&hl=en).
+'''
