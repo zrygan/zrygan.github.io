@@ -4,21 +4,37 @@ title = "All News"
 # Entries are sorted newest first, so order here does not matter.
 
 [[entry]]
+date = 2026-10-03
+text = '''Our undergraduate thesis proposal on confusable drug detection (see [MangoCats](https://github.com/Mango-Cats)) was presented at the [AACL-IJCNLP 2026 SRW](https://2026.aaclnet.org/) in Hengqin, China.'''
+
+[[entry]]
+date = 2026-09-15
+text = '''Our project on phonological and prosodic features in confusable drug detection for Filipino was accepted for oral presentation at the [29th OCOCOSDA](https://www.ococosda2026.com.ph/) in Cebu, Philippines.'''
+
+[[entry]]
 date = 2026-09-13
-text = '''I was the Student Research Workshop chair and Shared Task co-chair at [AILRIC 2026](https://sites.google.com/dlsu.edu.ph/ailric-2026/home). At the same conference, I also presented our undergraduate thesis proposal on confusable drug detection (see [MangoCats](https://github.com/Mango-Cats)) and our work on Philippine language similarity via orthographic and phonetic similarity with geospatial features.'''
+text = '''Our undergraduate thesis proposal on confusable drug detection (see [MangoCats](https://github.com/Mango-Cats)) and our work on Philippine language similarity via orthographic and phonetic similarity with geospatial features were presented at [AILRIC 2026](https://sites.google.com/dlsu.edu.ph/ailric-2026/home) in Cebu, Philippines.'''
+
+[[entry]]
+date = 2026-08-30
+text = '''I was appointed as Student Research Workshop chair for [AILRIC 2027](https://sites.google.com/dlsu.edu.ph/ailric-2027/home).'''
 
 [[entry]]
 date = 2026-07-02
-text = '''Our project on orthographic nativization for English loanwords in Filipino (see [TagaBaybay](https://mango-cats.github.io/tagabaybay-docs/)) was accepted at [IEEE TENCON 2026](https://tencon2026.ieee.id/).'''
+text = '''Our project on orthographic nativization for English loanwords in Filipino (see [TagaBaybay](https://mango-cats.github.io/tagabaybay-docs/)) was accepted at [IEEE TENCON 2026](https://tencon2026.ieee.id/) in Bali, Indonesia.'''
 
 [[entry]]
 date = 2025-09-30
-text = '''*Received grant* from De La Salle University for participation in the [26th OCOCOSDA](https://ococosda2025.id/).'''
+text = '''I was appointed as Student Research Workshop chair and Shared Task co-chair for [AILRIC 2026](https://sites.google.com/dlsu.edu.ph/ailric-2026/home).'''
+
+[[entry]]
+date = 2025-09-30
+text = '''I received a grant from De La Salle University to participate in the [28th OCOCOSDA](https://ococosda2025.id/) in Yogyakarta, Indonesia.'''
 
 [[entry]]
 date = 2025-09-22
-text = '''Papers on drug similarity through orthographic and semantic analysis and Tagalog and Bikol language grammar checking by formal grammars have been accepted for the [26th OCOCOSDA](https://ococosda2025.id/).'''
+text = '''Our papers on drug similarity through orthographic and semantic analysis, and on Tagalog and Bikol grammar checking using formal grammars, were accepted at the [28th OCOCOSDA](https://ococosda2025.id/) in Yogyakarta, Indonesia.'''
 
 [[entry]]
 date = 2025-09-11
-text = '''*Poster presentation* on Tagalog and Bikol language grammar checking by formal grammars at [ISTAS25](https://attend.ieee.org/istas-2025/).'''
+text = '''I gave a poster presentation on Tagalog and Bikol grammar checking using formal grammars at [ISTAS 2025](https://attend.ieee.org/istas-2025/) in Santa Clara, California.'''
