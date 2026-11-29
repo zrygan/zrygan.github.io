@@ -188,7 +188,7 @@ html, body {
   font-style: italic;
   font-size: 1.75rem;
   line-height: 1.3;
-  cursor: none;
+  cursor: pointer;
   color: var(--clr-text);
   text-align: right;
   transition: color var(--t-fast), text-shadow var(--t-base);
@@ -252,7 +252,6 @@ html, body {
 .logo-box p:hover {
   color: var(--clr-on-accent);
   text-shadow: 0 0 28px var(--clr-accent-glow);
-  cursor: none;
 }
 
 .event-table {
