@@ -1,14 +1,4 @@
-::selection      { background: #9b30ff; color: #ffffff; }
-
-/* Pen cursor, and a highlighter while selecting text (js/cursor.js).
-   The two numbers are the tip of the pen within the image. */
-html {
-  cursor: url("/res/pen.svg") 2 30, auto;
-}
-html.highlighting,
-html.highlighting * {
-  cursor: url("/res/highlighter.svg") 4 28, text !important;
-}
+::selection      { background: var(--clr-accent-compl); color: var(--clr-bg); }
 ::-moz-selection { background: var(--clr-accent-compl); color: var(--clr-bg); }
 
 ::-webkit-scrollbar       { width: 4px; height: 4px; }
