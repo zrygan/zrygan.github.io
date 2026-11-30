@@ -1,34 +1,26 @@
 import { renderContent, tabName } from "./content.js";
 
-function updateManilaTime() {
-  const manilaTime = new Date().toLocaleTimeString("en-US", {
-    timeZone: "Asia/Manila",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
+// element id -> time zone
+const CLOCKS = {
+  "manila-time": "Asia/Manila",
+  "nyc-time": "America/New_York",
+  "chicago-time": "America/Chicago",
+};
 
-  document.getElementById("manila-time").textContent = manilaTime;
+function updateClocks() {
+  for (const [id, timeZone] of Object.entries(CLOCKS)) {
+    document.getElementById(id).textContent = new Date().toLocaleTimeString("en-US", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+  }
 }
 
-function updateDetroitTime() {
-  const detroitTime = new Date().toLocaleTimeString("en-US", {
-    timeZone: "America/Detroit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
-
-  document.getElementById("nyc-time").textContent = detroitTime;
-}
-
-setInterval(updateManilaTime, 1000);
-updateManilaTime();
-
-setInterval(updateDetroitTime, 1000);
-updateDetroitTime();
+setInterval(updateClocks, 1000);
+updateClocks();
 
 const sectionNav = document.getElementById("section-nav");
 const contentBox = document.querySelector("#display-box .content");
