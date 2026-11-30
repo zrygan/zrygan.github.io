@@ -11,6 +11,10 @@ date = 'Programming'
 text = 'C, C++, Go, OCaml, Python, Java, Kotlin, Rust'
 
 [[entry]]
+date = 'ML Libraries'
+text = 'PyTorch, Hugging Face Transformers, PEFT'
+
+[[entry]]
 date = 'Other Programming'
 text = 'CSS, HTML, LaTeX, Typst'
 

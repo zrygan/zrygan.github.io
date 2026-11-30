@@ -13,6 +13,7 @@ sections = [
   "about",
   "education",
   "publications",
+  "research_experience",
   "other_presentations",
   "grants_and_funding",
   "projects",
