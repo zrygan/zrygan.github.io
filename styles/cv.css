@@ -98,7 +98,6 @@ section { display: block; }
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 700;
-  font-variant: small-caps;
   letter-spacing: 0.06em;
   color: var(--clr-accent-light);
   margin: 0;
@@ -399,7 +398,6 @@ section { display: block; }
   .section-label h2 {
     font-size: 9.5pt !important;
     font-weight: 700 !important;
-    font-variant: small-caps !important;
     letter-spacing: 0.04em !important;
     color: #000 !important;
     margin: 0 !important;

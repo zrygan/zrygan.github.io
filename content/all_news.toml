@@ -1,7 +1,6 @@
 title = "All News"
 
 # date is YYYY-MM-DD (no quotes), text is Markdown.
-# Use "YYYY-MM" (with quotes) when only the month is known.
 # Entries are sorted newest first, so order here does not matter.
 
 [[entry]]
@@ -25,8 +24,8 @@ date = 2026-07-02
 text = '''Our project on orthographic nativization for English loanwords in Filipino (see [TagaBaybay](https://mango-cats.github.io/tagabaybay/) and its [web page](https://mango-cats.github.io/tagabaybay-docs/web/presentation.html)) was accepted at [IEEE TENCON 2026](https://tencon2026.ieee.id/) in Bali, Indonesia.'''
 
 [[entry]]
-date = 2025-09-30
-text = '''I was appointed as Student Research Workshop chair and Shared Task co-chair for [AILRIC 2026](https://sites.google.com/dlsu.edu.ph/ailric-2026/home).'''
+date = 2026-03-26
+text = '''I was appointed as Student Research Workshop chair and Shared Task program committee member for [AILRIC 2026](https://sites.google.com/dlsu.edu.ph/ailric-2026/home).'''
 
 [[entry]]
 date = 2025-09-30
@@ -39,35 +38,3 @@ text = '''Our papers on drug similarity through orthographic and semantic analys
 [[entry]]
 date = 2025-09-11
 text = '''I gave an abstract presentation on Tagalog and Bikol grammar checking using formal grammars at [ISTAS 2025](https://attend.ieee.org/istas-2025/) in Santa Clara, California.'''
-
-[[entry]]
-date = "2026-01"
-text = '''I became an ACM Student Member.'''
-
-[[entry]]
-date = "2025-08"
-text = '''I became an IEEE Student Member.'''
-
-[[entry]]
-date = "2025-03"
-text = '''I hosted and lectured at *Nachos, Chips, & Dips: Crunching Cryptos, Algos, and Symbols*, a lecture series on applications of Theoretical Computer Science.'''
-
-[[entry]]
-date = "2024-11"
-text = '''I became Associate Vice President for Activities of the Peer Tutors Society.'''
-
-[[entry]]
-date = "2024-10"
-text = '''I joined the DLSU ACM Student Chapter and became its Associate Vice President for Activities.'''
-
-[[entry]]
-date = 2024-09-10
-text = '''I attended Prof. Jennifer Widom's Data Science Workshop (Instructional Odyssey) at De La Salle University.'''
-
-[[entry]]
-date = "2024-05"
-text = '''I became a tutor at the Peer Tutors Society.'''
-
-[[entry]]
-date = "2023-07"
-text = '''I presented our work on traditional and modernized jeepneys at the Philippine Science Research Symposium in Quezon City.'''
