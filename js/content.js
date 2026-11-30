@@ -17,15 +17,20 @@ export async function loadToml(url) {
   return parse(await response.text());
 }
 
-// 2025-09-30 -> "30 Sep. 2025"
+// A TOML date, or a "YYYY-MM" string when the day is unknown
+function dateKey(date) {
+  return typeof date === "string" ? date : date.toISOString().slice(0, 10);
+}
+
+// 2025-09-30 -> "30 Sep. 2025", "2025-09" -> "Sep. 2025"
 function formatDate(date) {
-  const [year, month, day] = date.toISOString().slice(0, 10).split("-").map(Number);
-  return `${day} ${MONTHS[month - 1]} ${year}`;
+  const [year, month, day] = dateKey(date).split("-").map(Number);
+  return [day, MONTHS[month - 1], year].filter(Boolean).join(" ");
 }
 
 function newsTable(entries) {
   const rows = [...entries]
-    .sort((a, b) => b.date.toISOString().localeCompare(a.date.toISOString()))
+    .sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)))
     .map(
       (entry) =>
         `<tr><td>${formatDate(entry.date)}</td><td>${marked.parseInline(entry.text)}</td></tr>`

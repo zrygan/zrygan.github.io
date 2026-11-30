@@ -1,6 +1,7 @@
 title = "All News"
 
 # date is YYYY-MM-DD (no quotes), text is Markdown.
+# Use "YYYY-MM" (with quotes) when only the month is known.
 # Entries are sorted newest first, so order here does not matter.
 
 [[entry]]
@@ -17,7 +18,7 @@ text = '''Our undergraduate thesis proposal on confusable drug detection (see [M
 
 [[entry]]
 date = 2026-08-30
-text = '''I was appointed as Student Research Workshop chair for [AILRIC 2027](https://sites.google.com/dlsu.edu.ph/ailric-2027/home).'''
+text = '''I was appointed as Shared Task chair (Filipino Spell Checking) for [AILRIC 2027](https://sites.google.com/dlsu.edu.ph/ailric-2027/home), and joined the program committee of its Student Research Workshop, chaired by Maria Monica Manlises.'''
 
 [[entry]]
 date = 2026-07-02
@@ -38,3 +39,35 @@ text = '''Our papers on drug similarity through orthographic and semantic analys
 [[entry]]
 date = 2025-09-11
 text = '''I gave an abstract presentation on Tagalog and Bikol grammar checking using formal grammars at [ISTAS 2025](https://attend.ieee.org/istas-2025/) in Santa Clara, California.'''
+
+[[entry]]
+date = "2026-01"
+text = '''I became an ACM Student Member.'''
+
+[[entry]]
+date = "2025-08"
+text = '''I became an IEEE Student Member.'''
+
+[[entry]]
+date = "2025-03"
+text = '''I hosted and lectured at *Nachos, Chips, & Dips: Crunching Cryptos, Algos, and Symbols*, a lecture series on applications of Theoretical Computer Science.'''
+
+[[entry]]
+date = "2024-11"
+text = '''I became Associate Vice President for Activities of the Peer Tutors Society.'''
+
+[[entry]]
+date = "2024-10"
+text = '''I joined the DLSU ACM Student Chapter and became its Associate Vice President for Activities.'''
+
+[[entry]]
+date = 2024-09-10
+text = '''I attended Prof. Jennifer Widom's Data Science Workshop (Instructional Odyssey) at De La Salle University.'''
+
+[[entry]]
+date = "2024-05"
+text = '''I became a tutor at the Peer Tutors Society.'''
+
+[[entry]]
+date = "2023-07"
+text = '''I presented our work on traditional and modernized jeepneys at the Philippine Science Research Symposium in Quezon City.'''
