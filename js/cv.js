@@ -59,12 +59,73 @@ window.addEventListener("click", function (e) {
     // Letter paper: 11 in. @page margins: 0.75 in top + 0.9 in bottom.
     // Use 96 px/in as the baseline screen resolution estimate.
     const contentPerPagePx = (11 - 0.75 - 0.9) * 96;
-    const total = Math.max(1, Math.ceil(document.documentElement.scrollHeight / contentPerPagePx));
+    let height = document.documentElement.scrollHeight;
+    document.querySelectorAll(".print-skip").forEach((s) => (height -= s.offsetHeight));
+    const total = Math.max(1, Math.ceil(height / contentPerPagePx));
     footerEl.textContent = `of ${total}`;
   }
 
   window.addEventListener('beforeprint', updateFooter);
 })();
+
+const printModal = document.getElementById("print-modal");
+const printSections = document.getElementById("print-sections");
+
+function openPrintModal() {
+  printModal.style.display = "flex";
+  setTimeout(() => printModal.classList.add("active"), 10);
+}
+
+// hides at once, so the dialog is gone before the browser's own print dialog
+function closePrintModal() {
+  printModal.classList.remove("active");
+  printModal.style.display = "none";
+}
+
+document.getElementById("print-btn").addEventListener("click", function (e) {
+  e.preventDefault();
+  openPrintModal();
+});
+
+document.getElementById("closePrintModal").addEventListener("click", closePrintModal);
+
+document.getElementById("print-confirm").addEventListener("click", function () {
+  closePrintModal();
+  window.print();
+});
+
+window.addEventListener("click", function (e) {
+  if (e.target === printModal) closePrintModal();
+});
+
+// Ctrl+P / Cmd+P opens the section picker first. Printing from the browser menu
+// skips it, but still uses the boxes as they were last ticked.
+window.addEventListener("keydown", function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+    e.preventDefault();
+    openPrintModal();
+  } else if (e.key === "Escape") {
+    closePrintModal();
+  }
+});
+
+function buildPrintOptions() {
+  document.querySelectorAll("section").forEach((section) => {
+    const h2 = section.querySelector("h2");
+    if (!h2) return;
+
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = true;
+    box.addEventListener("change", () => {
+      section.classList.toggle("print-skip", !box.checked);
+    });
+
+    label.append(box, h2.textContent);
+    printSections.appendChild(label);
+  });
+}
 
 function buildContents() {
   const modalToc = document.querySelector("#modal-toc");
@@ -110,6 +171,7 @@ async function init() {
   }
 
   buildContents();
+  buildPrintOptions();
 
   // a link such as #section-3 can only be followed once the section exists
   if (window.location.hash) {
