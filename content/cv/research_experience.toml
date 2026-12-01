@@ -2,14 +2,13 @@
 # so update them whenever a publication is added or reordered.
 
 [[entry]]
-date = 'Mar 2026–'
+date = 'Aug 2025–'
 text = '''
 **Confusable Drug Detection in Filipino**
 
-Undergraduate Thesis, MangoCats · Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco
 
-- Fine-tuned ByT5-small for Filipino grapheme-to-phoneme (G2P) conversion, lowering phoneme error rate from the WFST baseline's 5.87% to 3.00%.
-- Built a 29,915-pair drug name dataset from the Philippine FDA registry and US look-alike sound-alike (LASA) lists with LLM-assisted labeling (Cohen's κ = 0.78 against a human annotator), using [walter](https://github.com/Mango-Cats/walter).
+- **LLM-as-annotator:** designed and validated [walter](https://github.com/Mango-Cats/walter), which labels confusable drug names using a pharmacist-persona prompt and passed the alternative annotator test against two pharmacists and a lay annotator (Cohen's κ = 0.83–0.85 with the pharmacists).
 - Benchmarked logistic regression, gradient boosting (LightGBM, XGBoost, CatBoost) and tabular foundation models (Mitra, TabICL) for confusable pair detection under class imbalance.
 - Wrote [pho](https://github.com/Mango-Cats/pho), a Rust library of string and phonetic similarity algorithms with a weighted ensemble whose weights are learned by a genetic algorithm.
 
@@ -17,26 +16,30 @@ Publications: [1], [2], [4], [8]
 '''
 
 [[entry]]
-date = '2026'
+date = 'Oct 2025–Mar 2026'
 text = '''
 **Orthographic Nativization for Filipino**
 
-MangoCats · Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco
 
-- Co-developed [TagaBaybay](https://github.com/Mango-Cats/tagabaybay), a rule-based rewrite cascade that respells English loanwords in Filipino orthography.
-- Achieved a 3.34% character error rate on a new gold standard of 2,319 English–Filipino loanword pairs.
+- Led the development of [TagaBaybay](https://github.com/Mango-Cats/tagabaybay), a rule-based rewrite cascade that respells English loanwords in Filipino orthography, written in Rust and requiring no parallel training data.
+- Combined grapheme-to-phoneme conversion, letter–sound alignment and context-sensitive sound rules, with a spelling-based fallback for out-of-dictionary words such as drug and brand names.
+- Achieved a 3.34% character error rate on a new gold standard of 2,319 English–Filipino loanword pairs, outperforming a regular-expression baseline, an orthographic-only ablation and zero-shot LLM prompting.
 
 Publications: [3]
 '''
 
 [[entry]]
-date = '2025'
+date = 'Feb 2025–Apr 2025'
 text = '''
 **Error Checking for Tagalog and Bikol**
 
-Principal Investigator · Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco
 
-- Led a funded case study on [error checking for Tagalog and Bikol](https://github.com/zrygan/LanguageTool-Case-Study) with LanguageTool.
+- Led a case study on [error checking for Tagalog and Bikol](https://github.com/zrygan/LanguageTool-Case-Study) with LanguageTool.
+- Formalized Filipino and Bikol grammar errors, such as Bikol u–o distribution, using regular expressions and context-free, attribute and context-sensitive grammars.
+- Implemented LanguageTool grammar rules, a tagset and a dictionary, plus Java rules for constructions that regular expressions cannot capture.
+- Packaged the checker as a [LibreOffice and OpenOffice extension](https://github.com/zrygan/LanguageTool-Case-Study/releases/tag/v1.0).
 
 Publications: [7]
 '''
