@@ -43,27 +43,23 @@ html, body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url('/res/u-lo-m5hUO73JvJc-unsplash.jpg');
+  background-image: url('/res/background-blurred.jpg');
   background-size: cover;
   background-position: center;
   transform: scale(1.25);
   transform-origin: 35vw 50vh;
-  filter: blur(28px) saturate(1.6) brightness(0.82);
-  -webkit-filter: blur(28px) saturate(1.6) brightness(0.82);
   z-index: -2;
   pointer-events: none;
   opacity: 1;
   transition: opacity var(--t-slow), transform var(--t-slow);
 }
 
-/* Glass color tint overlay & ambient blur */
+/* Glass color tint overlay */
 .display-box::after {
   content: '';
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(28px) saturate(1.6) brightness(0.82);
-  -webkit-backdrop-filter: blur(28px) saturate(1.6) brightness(0.82);
   z-index: -1;
   pointer-events: none;
   opacity: 1;
