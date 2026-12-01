@@ -305,7 +305,7 @@ section { display: block; }
 
 /* PRINT */
 @page {
-  margin: 0.75in 1in 0.9in 1in;
+  margin: 0.75in 1in;
   @bottom-center {
     content: counter(page) " of " counter(pages);
     font-family: 'Inter', Helvetica, Arial, sans-serif;
@@ -406,6 +406,9 @@ section { display: block; }
   }
 
   .section-label {
+    /* never leave a heading alone at the foot of a page */
+    break-inside: avoid;
+    break-after: avoid;
     display: block !important;
     width: 100% !important;
     text-align: left !important;
@@ -414,7 +417,7 @@ section { display: block; }
   }
 
   .section-label h2 {
-    font-size: 9.5pt !important;
+    font-size: 12pt !important;
     font-weight: 700 !important;
     letter-spacing: 0.04em !important;
     color: #000 !important;
@@ -439,17 +442,21 @@ section { display: block; }
 
   .entry-date {
     display: table-cell !important;
-    width: 90pt !important;
+    width: 58pt !important;
     vertical-align: top !important;
     text-align: right !important;
-    padding-right: 10pt !important;
-    font-size: 8pt !important;
+    padding-right: 8pt !important;
+    font-size: 9pt !important;
     color: #333 !important;
     line-height: 1.45 !important;
     word-break: break-word !important;
   }
 
-  .entry-label { font-style: italic !important; font-size: 10pt !important; }
+  /* a range prints as start over end, so the column can stay narrow */
+  .date-part { display: block; white-space: nowrap; }
+
+  /* category names (Skills) need more room than dates */
+  .entry-label { width: 108pt !important; font-style: italic !important; font-size: 10pt !important; }
 
   .entry-content { display: table-cell !important; vertical-align: top !important; }
 

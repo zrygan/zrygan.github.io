@@ -19,9 +19,17 @@ function header({ name, contact = [] }) {
   </header>`;
 }
 
+// "Jul 2021–Apr 2023" -> "Jul 2021–", "Apr 2023"; print puts each on its own line.
+// Day ranges such as "10–13" stay together.
+const dateParts = (date) =>
+  date
+    .split(/(?<=;\s)|(?<=[–—])(?=[A-Za-z])/)
+    .map((part) => `<span class="date-part">${part}</span>`)
+    .join("");
+
 function entryRow({ date, text }, labels) {
   const dateClass = labels ? "entry-date entry-label" : "entry-date";
-  const dateBox = date ? `<div class="${dateClass}" lang="en">${date}</div>` : "";
+  const dateBox = date ? `<div class="${dateClass}" lang="en">${labels ? date : dateParts(date)}</div>` : "";
   return `<div class="entry-row">${dateBox}<div class="entry-content">${marked.parse(text)}</div></div>`;
 }
 

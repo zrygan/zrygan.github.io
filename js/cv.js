@@ -56,9 +56,9 @@ window.addEventListener("click", function (e) {
   function updateFooter() {
     if (!footerEl) footerEl = document.querySelector('.print-footer-text');
     if (!footerEl) return;
-    // Letter paper: 11 in. @page margins: 0.75 in top + 0.9 in bottom.
+    // Letter paper: 11 in. @page margins: 0.75 in top + 0.75 in bottom.
     // Use 96 px/in as the baseline screen resolution estimate.
-    const contentPerPagePx = (11 - 0.75 - 0.9) * 96;
+    const contentPerPagePx = (11 - 0.75 - 0.75) * 96;
     let height = document.documentElement.scrollHeight;
     document.querySelectorAll(".print-skip").forEach((s) => (height -= s.offsetHeight));
     const total = Math.max(1, Math.ceil(height / contentPerPagePx));
