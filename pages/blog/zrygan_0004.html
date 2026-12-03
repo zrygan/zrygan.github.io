@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ginger Goes Back to Class - Zhean Ganituen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/fonts.css" />
+    <link rel="stylesheet" href="/styles/gen.css" />
+    <link rel="stylesheet" href="/styles/blog_pages.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="post-title">Ginger Goes Back to Class</h1>
+        <div class="post-meta">
+          <div class="post-date">Zhean Ganituen, December 4, 2026</div>
+          <div class="post-tags">
+            Keywords: <i>Grapheme-to-Phoneme, Filipino, Learnability, Finetuning, McNemar's Test</i>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="chapter-title">Introduction</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>In <a href="/pages/blog/zrygan_0003.html">a previous post</a>, we met Bob, a student who got some questions wrong in a practice exam. We talked about how Bob can find the questions he can still learn, practice on them, and keep only as much of the change as helps. Everything discussed here is tested on <a href="https://github.com/Mango-Cats/ginger">Ginger</a>.</p>
+<p>That sounds nice for Bob, but does it work on an actual model?</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Background: Who is Ginger?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Our main character is Ginger, a grapheme-to-phoneme (G2P) model for Filipino based on (Deri and Knight, 2016). This means that we give it the spelling of a word and it gives us how the word is pronounced. For instance, if we give it <em>perfecto</em>, it should give us <code>p e ɾ f e k t o</code>.</p>
+<p>Why is this a good place to test learnability? Because it has both kinds of hard questions:</p>
+<ol type="1">
+<li><strong>Hard but learnable.</strong> A word like <em>perfecto</em> has one pronunciation, but it is a loanword, so its spelling isn't like most of the other words.</li>
+<li><strong>Ambiguous.</strong> A word like <em>bata</em> can be <code>b a t a</code> or <code>b a t a ʔ</code>, depending on what it means. From the spelling alone, no model can always know which one we want.</li>
+</ol>
+          </div>
+        </div>
+        <h3 class="chapter-title">Datasets and Materials</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>We use the Tagalog words from WikiPron (Lee et al., 2020), which is 18,238 rows after cleaning. We split these into 80% training (14,590 rows), 10% validation (1,824), and 10% test (1,824).</p>
+<p>Ginger is a small Transformer with 4 encoder and 4 decoder layers, following Yolchuyeva et al. (2019). We train it using cross-entropy and stop when the validation loss stops improving. We keep the weights from the epoch with the lowest validation loss and call them <span class="math inline">\(\theta_{\text{base}}\)</span>.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">How do we grade Ginger?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>We use the phoneme error rate (PER), which is the number of phonemes we have to change, add, or remove to get the correct pronunciation, divided by the number of phonemes in the correct pronunciation.</p>
+<p>But, what if a word has more than one correct pronunciation? If Bob gives a valid answer that isn't the one in the answer key, then it's unfair to mark him wrong. So, we compare Ginger's answer with every pronunciation listed for that word and use the closest one. This is called multi-reference PER. For brevity, we refer to multi-reference PER simply as PER.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Learnability: Which words can Ginger still learn?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Recall the equation for RL:</p>
+<p><span class="math display">\[
+\text{RL}_i = \underbrace{L[y_i \mid x_i; \mathcal{D}]}_{\text{training loss}} - \underbrace{L[y_i \mid x_i; \mathcal{D}_{\text{ho}}]}_{\text{irreducible holdout loss (IL)}}
+\]</span></p>
+<p>For Ginger, <span class="math inline">\(x_i\)</span> is the spelling and <span class="math inline">\(y_i = (y_{i,1}, \dots, y_{i,T_i})\)</span> is the pronunciation, where <span class="math inline">\(T_i\)</span> is the number of phonemes (including a special token that marks the end). Our loss is the cross-entropy, averaged over the phonemes of the word:</p>
+<p><span class="math display">\[
+L[y_i \mid x_i; \mathcal{D}] = -\frac{1}{T_i} \sum_{t=1}^{T_i} \log p(y_{i,t} \mid y_{i,&lt;t}, x_i; \mathcal{D})
+\]</span></p>
+<p>Here, <span class="math inline">\(p(y_{i,t} \mid y_{i,&lt;t}, x_i; \mathcal{D})\)</span> is the probability that a model trained on <span class="math inline">\(\mathcal{D}\)</span> gives to the correct phoneme at position <span class="math inline">\(t\)</span>, given the spelling and the correct phonemes before it. If the model gives the correct phonemes a high probability, the loss is close to 0.</p>
+<p>To get our hold-out model, we split the training set into two halves, <span class="math inline">\(\mathcal{D}_A\)</span> and <span class="math inline">\(\mathcal{D}_B\)</span>, train a model on each, and let each model score the half that it didn't see.</p>
+<blockquote>
+<p>Note that we split by spelling and not by row. If <em>bata</em> <code>b a t a</code> is in <span class="math inline">\(\mathcal{D}_A\)</span> and <em>bata</em> <code>b a t a ʔ</code> is in <span class="math inline">\(\mathcal{D}_B\)</span>, then Alice has already seen the question with another answer!</p>
+</blockquote>
+<p>We then get the top 20% of the training set by RL, which is 2,918 rows. This is our <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span>.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">What points can Ginger study more on?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Recall that we don't want to pick the ambiguous words, like <em>bata</em>. RL doesn't know which words are ambiguous, it only sees the two losses. So, after picking, let's count how many of the words are ambiguous.</p>
+<p>We also count them for the words with the highest loss, which is what we would have picked without subtracting the IL. We don't train on these, they are only here for comparison.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">How we pick the 20%</th>
+<th style="text-align: right;">Ambiguous words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Highest loss</td>
+<td style="text-align: right;">45.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Highest RL</td>
+<td style="text-align: right;">18.2%</td>
+</tr>
+</tbody>
+</table>
+<p>So, subtracting the IL gives us a lot fewer ambiguous words. But, we didn't remove them completely. For reference, 13.0% of the whole training set are ambiguous words.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">How high is the RL?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>We haven't looked at the RL itself yet. Recall that we are looking for case 2, where the training loss is high and the IL is low. The bigger the gap between the two, the higher the RL. So, how many words actually have a big gap?</p>
+<p>To check, let's count the rows in the training set with an RL of more than 0.1 and those with an RL of more than 0.5:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">RL</th>
+<th style="text-align: right;">Number of rows</th>
+<th style="text-align: right;">Share of the training set</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">More than 0.1</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">2.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">More than 0.5</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">0.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Out of 14,590 rows, only 383 have an RL of more than 0.1, and only 52 have an RL of more than 0.5. For comparison, <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span> has 2,918 rows, and the lowest RL in it is around 0.001.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Which words have a high RL?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Out of the 383 rows with an RL of more than 0.1, 40.5% have a spelling with more than one pronunciation in the training set. For the whole training set, this is only 11.0%.</p>
+<blockquote>
+<p>This is a bit different from the "Ambiguous words" when we checked what we picked, since that one counts the pronunciations in the whole dataset.</p>
+</blockquote>
+<p>Here are a few words with a high RL:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Spelling</th>
+<th style="text-align: left;">Pronunciation</th>
+<th style="text-align: right;">Training loss</th>
+<th style="text-align: right;">IL</th>
+<th style="text-align: right;">RL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>zi</em></td>
+<td style="text-align: left;"><code>s i</code></td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">1.93</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>zi</em></td>
+<td style="text-align: left;"><code>z i</code></td>
+<td style="text-align: right;">2.10</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>inso</em></td>
+<td style="text-align: left;"><code>ʔ i n s o</code></td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+</tbody>
+</table>
+<p>Both pronunciations of <em>zi</em> are in the training set, while <em>inso</em> has only one.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Finetuning: Can we teach Ginger those words?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Now that we have <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span>, let's finetune on it. We make a copy of <span class="math inline">\(\theta_{\text{base}}\)</span> and do full finetuning for 230 steps using AdamW, with a learning rate of <span class="math inline">\(10^{-4}\)</span> and up to 64 rows per batch:</p>
+<p><span class="math display">\[
+\theta_{\text{RL}} = \text{Finetune}(\theta_{\text{base}}, \mathcal{D}_{\text{RL}})
+\]</span></p>
+<p>And for our control, we make another copy and do the same thing on the whole training set:</p>
+<p><span class="math display">\[
+\theta_{\text{all}} = \text{Finetune}(\theta_{\text{base}}, \mathcal{D})
+\]</span></p>
+<p>However, since <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span> is smaller, 230 steps goes through it around 5 times, while it goes through <span class="math inline">\(\mathcal{D}\)</span> only once.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Merging: How much of the change do we keep?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Recall that we don't use <span class="math inline">\(\theta_{\text{RL}}\)</span> directly. We only keep some of the change using linear weight interpolation:</p>
+<p><span class="math display">\[
+\theta(\alpha) = \theta_{\text{base}} + \alpha(\theta_{\text{RL}} - \theta_{\text{base}})
+\]</span></p>
+<p>We do the same for <span class="math inline">\(\theta_{\text{all}}\)</span>. To choose <span class="math inline">\(\alpha\)</span>, we try a few values and get the PER on the validation set:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta_{\text{RL}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta_{\text{all}}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0 (base)</td>
+<td style="text-align: right;">4.52%</td>
+<td style="text-align: right;">4.52%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">4.40%</td>
+<td style="text-align: right;">4.30%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;"><strong>4.26%</strong></td>
+<td style="text-align: right;">4.06%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">4.39%</td>
+<td style="text-align: right;">3.97%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.64%</td>
+<td style="text-align: right;"><strong>3.95%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Look at <span class="math inline">\(\theta_{\text{RL}}\)</span> when <span class="math inline">\(\alpha = 1\)</span>. This is Bob after practice, and he is worse than the Bob who didn't practice at all! But if we keep only half of the change, he is better than both. This is why merging is useful: the finetuning went in a good direction, but it went too far.</p>
+<p>For <span class="math inline">\(\theta_{\text{all}}\)</span>, keeping all of the change gave the lowest PER.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">The real exam: Did it work?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Let's start with the base model. Its best epoch is 39, and its test PER is 3.88%. Recall that we accept any listed answer. If we only accept one, it would be 5.02%.</p>
+<p>Now, using the best <span class="math inline">\(\alpha\)</span> for each, we test the merged models on the test set:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;">Test PER</th>
+<th style="text-align: right;">Forgotten</th>
+<th style="text-align: right;">Gained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\theta_{\text{base}}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.88%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\theta_{\text{RL}}\)</span>, merged</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">3.69%</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\theta_{\text{all}}\)</span>, merged</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>3.54%</strong></td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">64</td>
+</tr>
+</tbody>
+</table>
+<p>Forgotten is the number of test words that Ginger got right before and wrong after. Gained is the opposite.</p>
+<p>If we only look at the first two rows, then it worked! The PER went down, and Ginger gained more words than it forgot. But this is precisely why we need a control. Simply training on everything gave us a lower PER, so we can't say that picking the words helped.</p>
+<p>We can also look at it for each kind of word:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind of word</th>
+<th style="text-align: right;"><span class="math inline">\(\theta_{\text{base}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta_{\text{RL}}\)</span>, merged</th>
+<th style="text-align: right;"><span class="math inline">\(\theta_{\text{all}}\)</span>, merged</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Native</td>
+<td style="text-align: right;">2.89%</td>
+<td style="text-align: right;">2.67%</td>
+<td style="text-align: right;"><strong>2.41%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Loanwords</td>
+<td style="text-align: right;"><strong>8.78%</strong></td>
+<td style="text-align: right;">9.73%</td>
+<td style="text-align: right;"><strong>8.78%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Names</td>
+<td style="text-align: right;"><strong>6.30%</strong></td>
+<td style="text-align: right;">6.37%</td>
+<td style="text-align: right;">6.51%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ambiguous, differ by <code>ʔ</code></td>
+<td style="text-align: right;">5.68%</td>
+<td style="text-align: right;"><strong>4.61%</strong></td>
+<td style="text-align: right;">5.16%</td>
+</tr>
+</tbody>
+</table>
+<p>The loanwords, which are the ones we were hoping to teach, got worse with <span class="math inline">\(\theta_{\text{RL}}\)</span>. The words that differ by a glottal stop (<code>ʔ</code>) got better, but these are ambiguous. There are only 73 loanwords and 71 words that differ by <code>ʔ</code> in this table, so let's not read too much into it.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Could this just be luck?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Bob's score went up, but maybe he just got lucky on the real exam. How do we know if the change is something more than that?</p>
+<p>Both models answer the same 1,824 test words, so we can use McNemar's test. If the merged model isn't really better or worse than the base model, then each of these words is like a coin flip: it's equally likely to be gained or forgotten.</p>
+<p>Let <span class="math inline">\(b\)</span> be the number of words gained and <span class="math inline">\(c\)</span> be the number of words forgotten. The probability of getting a split that is at least as uneven as ours is:</p>
+<p><span class="math display">\[
+p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
+\]</span></p>
+<p>For <span class="math inline">\(\theta_{\text{RL}}\)</span>, we have <span class="math inline">\(b = 51\)</span> and <span class="math inline">\(c = 33\)</span>. So we're asking: if we flip a coin 84 times, how likely is it to get a split at least as uneven as 51 and 33?</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Compared with <span class="math inline">\(\theta_{\text{base}}\)</span></th>
+<th style="text-align: right;">Gained</th>
+<th style="text-align: right;">Forgotten</th>
+<th style="text-align: right;">Change in word accuracy (95% CI)</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\theta_{\text{RL}}\)</span>, merged</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">+0.99 points (0.00 to 1.97)</td>
+<td style="text-align: right;">0.063</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\theta_{\text{all}}\)</span>, merged</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">+1.21 points (0.10 to 2.31)</td>
+<td style="text-align: right;">0.041</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The confidence intervals (CI) are approximate (Wald), while the <span class="math inline">\(p\)</span>-values are exact. This is why the first interval just touches 0.</p>
+</blockquote>
+<p>Using the usual cutoff of 0.05, the change from <span class="math inline">\(\theta_{\text{base}}\)</span> to <span class="math inline">\(\theta_{\text{RL}}\)</span> is <strong>not</strong> statistically significant, although it's close. The change to <span class="math inline">\(\theta_{\text{all}}\)</span> is. However, we did two tests, so we should be stricter. With a Bonferroni correction, the cutoff becomes <span class="math inline">\(0.05 / 2 = 0.025\)</span>, and neither of them passes.</p>
+<p>Does this mean that merging did nothing? No. It means that we don't have enough evidence to say that it wasn't luck. Also, there are a few things that this test doesn't tell us:</p>
+<ul>
+<li><strong>It doesn't compare <span class="math inline">\(\theta_{\text{RL}}\)</span> with <span class="math inline">\(\theta_{\text{all}}\)</span>.</strong> One having a smaller <span class="math inline">\(p\)</span>-value than the other doesn't mean that it's better. For this, we need their answers on each word, which we didn't save.</li>
+<li><strong>It is about words and not phonemes.</strong> It checks if the whole word is right or wrong, so it doesn't test the change in PER.</li>
+<li><strong>It doesn't include the randomness of training.</strong> It only tells us about the choice of test words. A different seed could give us a different answer.</li>
+<li><strong>It assumes that the test words are independent.</strong> Some spellings appear more than once (1,824 rows, but 1,803 spellings), so the <span class="math inline">\(p\)</span>-values may be a bit too small.</li>
+</ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Why didn't it work?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>We can't say for sure, but here are a few possible reasons:</p>
+<ol type="1">
+<li><strong>There wasn't much left to learn.</strong> The base model was trained for 39 epochs on the same words, so most of them are already learned. In RHO-LOSS (Mindermann et al., 2022), the points are picked <em>while</em> the model is training, when there are still a lot of unlearned points. We only did this after.</li>
+<li><strong>Top 20% was too much.</strong> Only 2.6% of the words have an RL of more than 0.1, but we asked for 20%. To fill the rest, we had to go all the way down to an RL of around 0.001, which is basically 0. Recall that an RL of 0 could mean that the word is already learned (case 1). In other words, we asked Bob for a fixed number of questions to practice, so he filled the list with questions that he may already know.</li>
+<li><strong>A high RL doesn't guarantee that a word can be learned.</strong> Around 40% of the words with an RL of more than 0.1 have more than one pronunciation in the training set. Both pronunciations of <em>zi</em> have a high RL, so they look like case 2, or learnable and not yet learned. But the spelling can't tell us which of the two we want. Even for a word like <em>inso</em>, we can't tell from the RL alone if it's because Ginger can still learn it or because of randomness.</li>
+<li><strong>Ginger is small.</strong> Picking points makes the most sense if the data is large and noisy and the training is expensive. For Ginger, an epoch on a T4 GPU takes around 9 seconds, while training our two holdout models took 740 seconds. We spent more on picking the words than on teaching them!</li>
+</ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="button-container">
+      <a href="/pages/blogs.html" class="back-home-btn">Back Home</a>
+      <a href="#" id="back-to-top" class="back-to-top-btn">Back to Top</a>
+    </div>
+
+    <a href="#" id="references-btn" class="references-btn">Notes and Refs</a>
+    <div id="references-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>References</h2>
+        <div id="references-content">
+<ul>
+<li>Deri and Knight (2016). <a href="https://aclanthology.org/P16-1038/">Grapheme-to-Phoneme Models for (Almost) Any Language</a>. ACL.</li>
+<li>Kaddour et al. (2023). <a href="https://arxiv.org/abs/2307.06440">No Train No Gain: Revisiting Efficient Training Algorithms For Transformer-based Language Models</a>. NeurIPS.</li>
+<li>Lee et al. (2020). <a href="https://aclanthology.org/2020.lrec-1.521/">Massively Multilingual Pronunciation Modeling with WikiPron</a>. LREC.</li>
+<li>Mindermann et al. (2022). <a href="https://arxiv.org/abs/2206.07137">Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt</a>. ICML.</li>
+<li>Wortsman et al. (2022). <a href="https://arxiv.org/abs/2203.05482">Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. ICML.</li>
+<li>Yolchuyeva et al. (2019). <a href="https://arxiv.org/abs/2004.06338">Transformer based Grapheme-to-Phoneme Conversion</a>. INTERSPEECH.</li>
+</ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/blog_pages.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </body>
+</html>

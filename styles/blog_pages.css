@@ -290,3 +290,24 @@ pre code { background: transparent; padding: 0; color: var(--clr-text); }
   .back-home-btn { right: var(--sp-5); }
   .back-to-top-btn { right: var(--sp-5); top: calc(var(--sp-5) + 44px); }
 }
+
+/* ── Post tables and display math ─────────────────────────── */
+.content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: var(--sp-5) 0;
+  font-size: 0.9rem;
+}
+.content th, .content td {
+  border-bottom: 1px solid var(--clr-border-accent);
+  padding: var(--sp-2) var(--sp-3);
+  vertical-align: top;
+}
+.content { min-width: 0; }
+.content mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}

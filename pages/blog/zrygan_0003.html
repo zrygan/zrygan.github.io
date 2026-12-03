@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Bob Got Wrong but Can Still Learn - Zhean Ganituen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/fonts.css" />
+    <link rel="stylesheet" href="/styles/gen.css" />
+    <link rel="stylesheet" href="/styles/blog_pages.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="post-title">What Bob Got Wrong but Can Still Learn</h1>
+        <div class="post-meta">
+          <div class="post-date">Zhean Ganituen, December 4, 2026</div>
+          <div class="post-tags">
+            Keywords: <i>Learnability, Reducible Holdout Loss, Finetuning, Model Merging</i>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="chapter-title">Introduction</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>For a realistic example, let's first start with a student studying for a math test. Let's say this student, Bob, is answering a practice exam with 50 addition questions. Using an answer key to check his work, he got 33 correct. The 17 questions that he got wrong could come from one of two cases:</p>
+<ol type="1">
+<li>He hasn't learned it yet.</li>
+<li>The question can't be learned: it is ambiguous, or the answer key is wrong.</li>
+</ol>
+<p>The main question is, how do we know which questions belong to the first case and which belong to the second? For our purposes, the first case is important because it is something that can be taught to Bob (of course, with enough effort). And, by extension, how can we teach Bob those questions to bump up his score to more than 66%?</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Learnability: Finding questions that Bob got wrong but can learn</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Let <span class="math inline">\(\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{n}\)</span> be our training set and let <span class="math inline">\(L[y_i \mid x_i; \mathcal{D}]\)</span> be the loss on the instance <span class="math inline">\(i\)</span> of a model trained on <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<blockquote>
+<p>This can be any loss function, as long as a higher loss means that the model does worse on <span class="math inline">\(i\)</span>.</p>
+</blockquote>
+<p>A high loss tells us that a question is hard for the model. However, it doesn't really tell us why it's hard.</p>
+<p>Can't we just pick the points with the highest loss? In the Bob example, this is like practicing only the questions he got the most wrong. The problem is that the questions with the wrong answer key would be at the top of that list! No matter how much Bob practices, he would only be learning the wrong answers.</p>
+<p>So, we need a way to compute a question that is hard not because the answer key is wrong or the question is ambiguous, but rather something that is hard (in the normal sense).</p>
+<p>To determine if a data point in the training set is <strong>learnable</strong> and not yet learned, we compute:</p>
+<p><span class="math display">\[
+\text{RL}_i = \underbrace{L[y_i \mid x_i; \mathcal{D}]}_{\text{training loss}} - \underbrace{L[y_i \mid x_i; \mathcal{D}_{\text{ho}}]}_{\text{irreducible holdout loss (IL)}}
+\]</span></p>
+<p>What is <span class="math inline">\(\mathcal{D}_{\text{ho}}\)</span>? This is a dataset that does not include instance <span class="math inline">\(i\)</span>. This equation essentially says: give me the loss on <span class="math inline">\(i\)</span> of the model trained on the whole training set, and subtract the loss on <span class="math inline">\(i\)</span> of a model that never trained on <span class="math inline">\(i\)</span>.</p>
+<p>In the Bob example, let's say he has a classmate, Alice, who practiced on a different set of questions. Alice has never seen question <span class="math inline">\(i\)</span>, while Bob has. If Alice gets it right and Bob doesn't, then the question can be answered using what can be learned from other questions. So, Bob can probably learn it too!</p>
+<p>Essentially, the IL asks: did the model trained on <span class="math inline">\(\mathcal{D}_{\text{ho}}\)</span> generalize enough that it can predict <span class="math inline">\(i\)</span> even without training on it? The RL then asks: is the model trained on <span class="math inline">\(\mathcal{D}\)</span>, which did train on <span class="math inline">\(i\)</span>, still worse than that?</p>
+<p>The training loss, IL, and RL can be in one of the four cases:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Case</th>
+<th style="text-align: center;">Training loss</th>
+<th style="text-align: center;">IL</th>
+<th style="text-align: center;">RL</th>
+<th style="text-align: left;">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;"><span class="math inline">\(\approx 0\)</span></td>
+<td style="text-align: left;">Already learned</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><strong>High</strong></td>
+<td style="text-align: center;"><strong>Low</strong></td>
+<td style="text-align: center;"><span class="math inline">\(&gt; 0\)</span></td>
+<td style="text-align: left;"><strong>Learnable and not yet learned!</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;"><strong>High</strong></td>
+<td style="text-align: center;"><strong>High</strong></td>
+<td style="text-align: center;"><span class="math inline">\(\approx 0\)</span></td>
+<td style="text-align: left;"><strong>Probably ambiguous, noisy, or too difficult</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;"><span class="math inline">\(&lt; 0\)</span></td>
+<td style="text-align: left;">Memorized, or the holdout model lacked data</td>
+</tr>
+</tbody>
+</table>
+<p>What is important here are cases 2 and 3. In both, the training loss is high, so the training loss alone can't tell them apart. It is the value of IL that separates them.</p>
+<p>Case 2 (IL is low) is what we're specifically looking for, because these are the instances that the model hasn't learned but has the capability of learning. As in the Bob example, Bob doesn't know the answer but Alice does, so Bob can learn it at some point with some effort.</p>
+<p>Case 3 has the ones that we probably can't learn. Again, using the Bob example, this is a question like <span class="math inline">\(1 + 1\)</span> with an answer key of <span class="math inline">\(1\)</span>, or a question with several valid answers but only one is marked correct. It is a question that both Bob and Alice cannot answer.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">What does reducible mean?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>So far, we've been using the terms <em>reducible</em> loss (RL) and <em>irreducible</em> holdout loss (IL) without really explaining them. To see where the names come from, let's add the IL to both sides of our RL equation:</p>
+<p><span class="math display">\[
+\underbrace{L[y_i \mid x_i; \mathcal{D}]}_{\text{training loss}} = \underbrace{L[y_i \mid x_i; \mathcal{D}_{\text{ho}}]}_{\text{IL}} + \text{RL}_i
+\]</span></p>
+<p>Or, in short:</p>
+<p><span class="math display">\[
+\text{Loss} = \text{IL} + \text{RL}
+\]</span></p>
+<p>So the training loss is made up of two parts: an irreducible part, which we estimate using the IL, and a reducible part, which we estimate using the RL.</p>
+<p>The irreducible part stays no matter how well we train. For instance, if a question has two answers that are equally likely, no model can be right every time, no matter how much it trains.</p>
+<p>The reducible part is what is left over: the loss that better training could remove. We don't know the true irreducible part, so we use the IL as an estimate. This is also why the RL can be negative, even if a true reducible loss can't be.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Where do we get the holdout model?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Let's go back to the equation for <span class="math inline">\(\text{RL}_i\)</span>, where does <span class="math inline">\(\mathcal{D}_\text{ho}\)</span> come from?</p>
+<p>Training one holdout model for each instance would be too expensive. Instead, we can use cross-fitting. We split <span class="math inline">\(\mathcal{D}\)</span> into two halves, <span class="math inline">\(\mathcal{D}_A\)</span> and <span class="math inline">\(\mathcal{D}_B\)</span>, and train a model on each:</p>
+<p><span class="math display">\[
+L[y_i \mid x_i; \mathcal{D}_{\text{ho}}] =
+\begin{cases}
+L[y_i \mid x_i; \mathcal{D}_B] &amp; \text{if } i \in \mathcal{D}_A \\
+L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
+\end{cases}
+\]</span></p>
+<p>Now, every instance is scored by a model that didn't train on it. If several instances share the same input, they should go to the same half. Otherwise, the holdout model has already seen the question with another answer, which is leakage.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Selecting the data points</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Now, we rank the training points by RL and keep the top <span class="math inline">\(n\%\)</span>:</p>
+<p><span class="math display">\[
+\mathcal{D}_{\text{RL}} = \{\, i \in \mathcal{D} : \text{RL}_i \text{ is in the top } n\% \,\}
+\]</span></p>
+<p>This gives us a subset of candidates that haven't been learned but can be learned.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Finetuning: I now have the questions Bob got wrong but can learn, how can I teach him?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>The methodology we'll be using here is finetuning. This is essentially the process of using a pretrained model and training it again on a dataset. This is often used with Large Language Models or Foundation Models, because these models are trained on a generic dataset and finetuning allows us to adapt them to a task. For instance, I can have a model that translates from any language to any language. By training it on Filipino-English translation, I am finetuning it to be used for that task.</p>
+<p>We can use this concept in our Bob example as well! In the 50 addition questions that Bob answered, he got 17 wrong. So what Bob can do is to focus on practicing those 17 questions. In effect, this is him finetuning on those 17 questions. But again, some of them may be ambiguous or have the wrong answer key.</p>
+<p>So by using <span class="math inline">\(\text{RL}\)</span> from before, Bob can filter through the questions, get the set that he hasn't learned but can learn, and practice more on those.</p>
+<p>Going back to machine learning, let <span class="math inline">\(\theta_{\text{base}}\)</span> be the weights of our model trained on <span class="math inline">\(\mathcal{D}\)</span>. This is Bob right after he answered the practice exam. We first make a copy of <span class="math inline">\(\theta_{\text{base}}\)</span>, so that we never lose the original Bob. Then, we train that copy again, but only on <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span>:</p>
+<p><span class="math display">\[
+\theta_{\text{RL}} = \text{Finetune}(\theta_{\text{base}}, \mathcal{D}_{\text{RL}})
+\]</span></p>
+<p>The result, <span class="math inline">\(\theta_{\text{RL}}\)</span>, is Bob after his focused practice. Note that we don't start from random weights. We start at <span class="math inline">\(\theta_{\text{base}}\)</span> and, for each step, an optimizer nudges the weights to lower the loss on a batch of data points.</p>
+<p>We can choose which weights are allowed to change:</p>
+<ol type="1">
+<li><strong>Full finetuning:</strong> all of the weights can change.</li>
+<li><strong>LoRA:</strong> the original weights <span class="math inline">\(W\)</span> are frozen, and we only learn a small update using two thin matrices, <span class="math inline">\(W&#39; = W + s \cdot BA\)</span>, where <span class="math inline">\(s\)</span> is a fixed scale.</li>
+</ol>
+<p>Note that this isn't the usual finetuning. Usually, we finetune on a new task or a new dataset. Here, the task is the same and the data points come from the same training set. Bob isn't learning a new subject, he is going back to certain questions in the same practice exam. This is why we can call this a residual round: the residual is what is left over, or what the model still hasn't learned.</p>
+<p>This idea is inspired by boosting, where each new model focuses on what the previous models got wrong. The difference is that boosting usually keeps all of the models and combines their predictions. Here, we only do one round and put what was learned back into a single model.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Why not just train longer?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>If the model hasn't learned some of the points, why don't we just train it longer on the whole dataset? For a small and clean dataset, this may be all that we need. However, for a large and noisy dataset, there are two problems:</p>
+<ol type="1">
+<li><strong>Compute.</strong> Most of the points may already be learned, so most of the extra training would be spent on points that don't need it. If the practice exam has 50 questions, Bob can simply redo all of it. But if it has a million questions, then he doesn't have the time to redo the ones he already knows. So instead of training more on all of <span class="math inline">\(\mathcal{D}\)</span>, we finetune only on <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span> and merge what was learned back into the model.</li>
+<li><strong>Memorizing the wrong labels.</strong> A point that the model gets very wrong usually has a stronger pull on the weights. As the model learns the correctly labeled points, their pull becomes smaller, while the pull of the mislabeled points stays strong. So if we keep training, the model may start to memorize the wrong labels. Because all points share the same weights, this may also make the model perform worse on points that it should get right. For Bob, this is like memorizing the wrong answer key, and then using it on the real exam.</li>
+</ol>
+<p>Note that selecting isn't free. We have to train the holdout model and compute the loss of every point. So, we only save compute if this costs less than the training we avoided. The holdout model can also be smaller than the main model to make this cheaper. Also, if <span class="math inline">\(\theta_{\text{base}}\)</span> has already memorized some of the wrong labels, finetuning on <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span> doesn't undo that. It only keeps us from training on them even more.</p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Did picking the questions help?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>But how do we know if Bob improved because he picked the right questions and not just because he studied longer? We need a control. So, we make another copy of <span class="math inline">\(\theta_{\text{base}}\)</span> and finetune it for the same number of steps, but on all of the training data:</p>
+<p><span class="math display">\[
+\theta_{\text{all}} = \text{Finetune}(\theta_{\text{base}}, \mathcal{D})
+\]</span></p>
+<p>If picking the right questions matters, then <span class="math inline">\(\theta_{\text{RL}}\)</span> should beat <span class="math inline">\(\theta_{\text{all}}\)</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="chapter-title">Merging: Bob practiced, but did he forget anything?</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Let's say Bob spent the whole night on the questions he picked. He might now be better at those, but he could have gotten worse at the questions he already knew! The same can happen to our model. This is called forgetting.</p>
+<p>So instead of always using <span class="math inline">\(\theta_{\text{RL}}\)</span> directly, we only keep some of the change:</p>
+<p><span class="math display">\[
+\theta(\alpha) = \theta_{\text{base}} + \alpha(\theta_{\text{RL}} - \theta_{\text{base}}) = (1 - \alpha)\theta_{\text{base}} + \alpha\theta_{\text{RL}}
+\]</span></p>
+<p>Here, <span class="math inline">\(\theta_{\text{RL}} - \theta_{\text{base}}\)</span> is everything that changed during finetuning, and <span class="math inline">\(\alpha\)</span> is how much of that change we keep:</p>
+<ul>
+<li><span class="math inline">\(\alpha = 0\)</span>: the original Bob.</li>
+<li><span class="math inline">\(\alpha = 0.5\)</span>: we keep half of the change.</li>
+<li><span class="math inline">\(\alpha = 1\)</span>: Bob after practice, which is what we normally use in finetuning.</li>
+</ul>
+<p>(Note: <span class="math inline">\(\alpha\)</span> is also a hyperparameter, and we choose it using the validation set, not the test set.)</p>
+<p>This is called linear weight interpolation, and it is one type of model merging. There are other ways of combining models:</p>
+<ol type="1">
+<li><strong>Souping:</strong> average the weights of several finetuned models,
+<span class="math display">\[
+\theta_{\text{soup}} = \frac{1}{k}\sum_{j=1}^{k}\theta_j
+\]</span></li>
+<li><strong>Routing:</strong> keep both <span class="math inline">\(\theta_{\text{base}}\)</span> and <span class="math inline">\(\theta_{\text{RL}}\)</span>, then have a router choose which one to use depending on the input. This is like asking either the original Bob or the practiced Bob depending on the question.</li>
+<li><strong>Distillation:</strong> train one new student to imitate the other models.</li>
+</ol>
+          </div>
+        </div>
+        <h3 class="chapter-title">When does this fail?</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+<p>Is every point in <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span> really learnable? Not always! There are a few things that can go wrong:</p>
+<ul>
+<li><strong>A high RL doesn't guarantee that a point can be learned.</strong> It could also come from ambiguity or randomness, because the two models came from different training runs. Alice may have just gotten lucky.</li>
+<li><strong>The holdout model saw less data.</strong> Alice only practiced half of the questions, which could lead to a learnable question being answered wrong. This would make the IL too high, and we would miss that question.</li>
+<li><strong>Memorization hides points.</strong> If Bob memorized the answer, his training loss is low and the RL is negative. He won't practice that question, even if he can't answer similar ones.</li>
+</ul>
+<p>So essentially, Bob finds the questions he can still learn, practices on them, and keeps only as much of the change as helps.</p>
+<p>Everything we discussed here is tested on <a href="https://github.com/Mango-Cats/ginger">Ginger</a>, a Filipino G2P. You can read how it went in <a href="/pages/blog/zrygan_0004.html">Teaching Ginger what it hasn't learned yet</a>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="button-container">
+      <a href="/pages/blogs.html" class="back-home-btn">Back Home</a>
+      <a href="#" id="back-to-top" class="back-to-top-btn">Back to Top</a>
+    </div>
+
+    <a href="#" id="references-btn" class="references-btn">Notes and Refs</a>
+    <div id="references-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>References</h2>
+        <div id="references-content">
+<ul>
+<li>Kaddour et al. (2023). <a href="https://arxiv.org/abs/2307.06440">No Train No Gain: Revisiting Efficient Training Algorithms For Transformer-based Language Models</a>. NeurIPS. <em>Compares RHO-LOSS with standard training under the same compute budget.</em></li>
+<li>Kozal et al. (2024). <a href="https://arxiv.org/abs/2404.04002">Continual Learning with Weight Interpolation</a>. <em>Interpolating between the weights before and after training on new data to reduce forgetting. Also permutes the weights first, which we do not do.</em></li>
+<li>Maiti et al. (2025). <a href="https://arxiv.org/abs/2511.13254">Souper-Model: How Simple Arithmetic Unlocks State-of-the-Art LLM Performance</a>. <em>Souping with non-uniform weights.</em></li>
+<li>Mindermann et al. (2022). <a href="https://arxiv.org/abs/2206.07137">Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt</a>. ICML. <em>The reducible holdout loss, the IL, and training the holdout models on two halves of the data (Section 4.2).</em></li>
+<li>Pratap et al. (2025). <a href="https://doi.org/10.1016/j.nlp.2025.100144">The fine art of fine-tuning: A structured review of advanced LLM fine-tuning techniques</a>. Natural Language Processing Journal, 11, 100144. <em>Review of finetuning methods.</em></li>
+<li>Wortsman et al. (2022). <a href="https://arxiv.org/abs/2203.05482">Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. ICML. <em>Souping by averaging, as in the formula above.</em></li>
+</ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/blog_pages.js"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </body>
+</html>
