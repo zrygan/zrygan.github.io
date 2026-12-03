@@ -2,18 +2,6 @@
 # so update them whenever a publication is added or reordered.
 
 [[entry]]
-date = 'Dec 2026–'
-text = '''
-**Learnability Analysis of Filipino Grapheme-to-Phoneme Models**
-
-Independent project
-
-- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion, reaching 1.05% multi-reference phoneme error rate on 1,824 test words, against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger) (single-seed runs).
-- Built a two-stage fine-tuning experiment testing whether reducible loss, estimated with cross-fitted holdout models, selects learnable training examples: a second stage on the selected rows did not outperform an equal-step control on all rows (McNemar p = 0.23), and 41% of the selected rows were spellings with several listed pronunciations, against 13% of the training set.
-- Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that 75 of the fine-tuned model's 111 remaining word errors differ only in the glottal stop.
-'''
-
-[[entry]]
 date = 'Aug 2025–'
 text = '''
 **Confusable Drug Detection in Filipino**
@@ -25,6 +13,18 @@ Adviser: Nathaniel Oco
 - Wrote [pho](https://github.com/Mango-Cats/pho), a Rust library of string and phonetic similarity algorithms with a weighted ensemble whose weights are learned by a genetic algorithm.
 
 Publications: [1], [2], [4], [8]
+'''
+
+[[entry]]
+date = 'Feb 2026–May 2026'
+text = '''
+**Learnability Analysis of Filipino Grapheme-to-Phoneme Models**
+
+Independent project
+
+- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion, reaching 1.05% multi-reference phoneme error rate on 1,824 test words, against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger) (single-seed runs).
+- Built a two-stage fine-tuning experiment testing whether reducible loss, estimated with cross-fitted holdout models, selects learnable training examples: a second stage on the selected rows did not outperform an equal-step control on all rows (McNemar p = 0.23), and 41% of the selected rows were spellings with several listed pronunciations, against 13% of the training set.
+- Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that 75 of the fine-tuned model's 111 remaining word errors differ only in the glottal stop.
 '''
 
 [[entry]]
