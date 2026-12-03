@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let blogPosts = [];
   let currentPosts = [];
+  let activeCategory = ""; // "" shows every main keyword
+  const filterMenu = document.getElementById("category-filter");
 
   async function fetchBlogPosts() {
     try {
@@ -34,10 +36,13 @@ document.addEventListener("DOMContentLoaded", function () {
           const date =
             doc.querySelector(".post-date")?.textContent || "No date";
 
-          const keywordsElement = doc.querySelector(".post-tags");
-          const keywords = keywordsElement
-            ? keywordsElement.textContent.replace("Keywords:", "").trim()
-            : "";
+          const category =
+            doc.querySelector(".main-keyword")?.textContent.trim() || "";
+          const keywords =
+            doc
+              .querySelector(".post-tags i")
+              ?.textContent.replace(/\s+/g, " ")
+              .trim() || "";
 
           const firstParagraph =
             doc.querySelector(".content p")?.textContent || "";
@@ -47,6 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
             id,
             title,
             date,
+            category,
             keywords,
             excerpt,
             url: `/pages/blog/zrygan_${id}.html`, // Added .html extension here too
@@ -86,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <summary>What's this about?</summary>
     <p>${post.excerpt}</p>
   </details>
-  <div class="blog-keywords"><em>${post.keywords}</em></div>
+  <div class="blog-keywords"><u class="main-keyword">${post.category}</u>, <em>${post.keywords}</em></div>
 </div>
   `
       )
@@ -95,25 +101,43 @@ document.addEventListener("DOMContentLoaded", function () {
     blogList.innerHTML = html;
   }
 
+  // Applies the main keyword filter and the search box together
   function searchPosts(query) {
-    if (!query) {
-      currentPosts = [...blogPosts];
-      renderBlogPosts(currentPosts);
-      return;
-    }
-
     query = query.toLowerCase();
 
-    const filtered = blogPosts.filter(
+    currentPosts = blogPosts.filter(
       (post) =>
-        post.title.toLowerCase().includes(query) ||
-        post.excerpt.toLowerCase().includes(query) ||
-        post.keywords.toLowerCase().includes(query) ||
-        post.date.toLowerCase().includes(query)
+        (!activeCategory || post.category === activeCategory) &&
+        [post.title, post.excerpt, post.category, post.keywords, post.date].some(
+          (field) => field.toLowerCase().includes(query)
+        )
     );
 
-    currentPosts = filtered;
     renderBlogPosts(currentPosts);
+  }
+
+  function renderFilterMenu() {
+    const categories = [
+      ...new Set(blogPosts.map((post) => post.category).filter(Boolean)),
+    ].sort();
+
+    filterMenu.replaceChildren(
+      ...["", ...categories].map((category) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-button";
+        button.textContent = category || "All";
+        button.setAttribute("aria-pressed", category === activeCategory);
+        button.addEventListener("click", function () {
+          activeCategory = category;
+          filterMenu
+            .querySelectorAll("button")
+            .forEach((other) => other.setAttribute("aria-pressed", other === button));
+          searchPosts(searchInput.value);
+        });
+        return button;
+      })
+    );
   }
 
   searchButton.addEventListener("click", function () {
@@ -130,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
     blogList.innerHTML =
       '<div class="loading">Loading knowledge base entries...</div>';
     blogPosts = await fetchBlogPosts();
-    currentPosts = [...blogPosts];
-    renderBlogPosts(currentPosts);
+    renderFilterMenu();
+    searchPosts(searchInput.value);
   })();
 });

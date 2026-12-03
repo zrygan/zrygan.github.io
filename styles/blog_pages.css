@@ -50,6 +50,7 @@ h1.post-title {
   color: var(--blog-text);
 }
 .post-date, .post-tags { margin: var(--sp-1) 0; }
+.main-keyword { text-underline-offset: 3px; }
 
 /* ── Section headings ─────────────────────────────────────── */
 h2.chapter-title {
@@ -284,6 +285,8 @@ pre code { background: transparent; padding: 0; color: var(--clr-text); }
     margin-bottom: var(--sp-3);
     border-bottom: 1px dotted var(--clr-border-accent);
   }
+
+  .graffiti:empty { display: none; }
 
   .content { padding-left: 0; }
 

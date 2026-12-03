@@ -10,6 +10,7 @@ Adviser: Nathaniel Oco
 
 - **LLM-as-annotator:** designed and validated [walter](https://github.com/Mango-Cats/walter), which labels confusable drug names using a pharmacist-persona prompt and passed the alternative annotator test against two pharmacists and a lay annotator (Cohen's κ = 0.83–0.85 with the pharmacists).
 - Benchmarked logistic regression, gradient boosting (LightGBM, XGBoost, CatBoost) and tabular foundation models (Mitra, TabICL) for confusable pair detection under class imbalance.
+- Compared glass-box models (Explainable Boosting Machines and a monotone additive model) with black-box ones: the monotone model reached 0.578 AUPRC against 0.585 for CatBoost, a difference that was not significant (p = 0.62).
 - Wrote [pho](https://github.com/Mango-Cats/pho), a Rust library of string and phonetic similarity algorithms with a weighted ensemble whose weights are learned by a genetic algorithm.
 
 Publications: [1], [2], [4], [8]

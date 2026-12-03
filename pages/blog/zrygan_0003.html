@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>What Bob Got Wrong but Can Still Learn - Zhean Ganituen</title>
+    <title>Reducible Loss, Part 1: What Bob Got Wrong but Can Still Learn - Zhean Ganituen</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/styles/tokens.css" />
@@ -15,11 +15,11 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="post-title">What Bob Got Wrong but Can Still Learn</h1>
+        <h1 class="post-title">Reducible Loss, Part 1: What Bob Got Wrong but Can Still Learn</h1>
         <div class="post-meta">
           <div class="post-date">Zhean Ganituen, May 20, 2026</div>
           <div class="post-tags">
-            Keywords: <i>Learnability, Reducible Holdout Loss, Finetuning, Model Merging</i>
+            Keywords: <u class="main-keyword">Machine Learning</u>, <i>Reducible Holdout Loss, Data Selection, Finetuning, Model Merging</i>
           </div>
         </div>
       </header>
@@ -29,6 +29,9 @@
         <div class="chapter-content">
           <div class="graffiti"></div>
           <div class="content">
+            <p style="display: none">
+              A high training loss tells us that a model finds an example hard, but not whether it can ever learn it. Through Bob, a student reviewing a practice exam, this post explains the reducible holdout loss for separating what is learnable but not yet learned from what is ambiguous or mislabeled, how to finetune on those examples, how to merge the result back to limit forgetting, and where the approach can fail.
+            </p>
 <p>For a realistic example, let's first start with a student studying for a math test. Let's say this student, Bob, is answering a practice exam with 50 addition questions. Using an answer key to check his work, he got 33 correct. The 17 questions that he got wrong could come from one of two cases:</p>
 <ol type="1">
 <li>He hasn't learned it yet.</li>
@@ -42,12 +45,11 @@
       <section>
         <h2 class="chapter-title">Learnability: Finding questions that Bob got wrong but can learn</h2>
         <div class="chapter-content">
-          <div class="graffiti"></div>
+          <div class="graffiti">
+            This can be any loss function, as long as a higher loss means that the model does worse on <span class="math inline">\(i\)</span>.
+          </div>
           <div class="content">
 <p>Let <span class="math inline">\(\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{n}\)</span> be our training set and let <span class="math inline">\(L[y_i \mid x_i; \mathcal{D}]\)</span> be the loss on the instance <span class="math inline">\(i\)</span> of a model trained on <span class="math inline">\(\mathcal{D}\)</span>.</p>
-<blockquote>
-<p>This can be any loss function, as long as a higher loss means that the model does worse on <span class="math inline">\(i\)</span>.</p>
-</blockquote>
 <p>A high loss tells us that a question is hard for the model. However, it doesn't really tell us why it's hard.</p>
 <p>Can't we just pick the points with the highest loss? In the Bob example, this is like practicing only the questions he got the most wrong. The problem is that the questions with the wrong answer key would be at the top of that list! No matter how much Bob practices, he would only be learning the wrong answers.</p>
 <p>So, we need a way to compute a question that is hard not because the answer key is wrong or the question is ambiguous, but rather something that is hard (in the normal sense).</p>
@@ -56,6 +58,13 @@
 \text{RL}_i = \underbrace{L[y_i \mid x_i; \mathcal{D}]}_{\text{training loss}} - \underbrace{L[y_i \mid x_i; \mathcal{D}_{\text{ho}}]}_{\text{irreducible holdout loss (IL)}}
 \]</span></p>
 <p>What is <span class="math inline">\(\mathcal{D}_{\text{ho}}\)</span>? This is a dataset that does not include instance <span class="math inline">\(i\)</span>. This equation essentially says: give me the loss on <span class="math inline">\(i\)</span> of the model trained on the whole training set, and subtract the loss on <span class="math inline">\(i\)</span> of a model that never trained on <span class="math inline">\(i\)</span>.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Remember Alice! She plays the role of our holdout model.
+          </div>
+          <div class="content">
 <p>In the Bob example, let's say he has a classmate, Alice, who practiced on a different set of questions. Alice has never seen question <span class="math inline">\(i\)</span>, while Bob has. If Alice gets it right and Bob doesn't, then the question can be answered using what can be learned from other questions. So, Bob can probably learn it too!</p>
 <p>Essentially, the IL asks: did the model trained on <span class="math inline">\(\mathcal{D}_{\text{ho}}\)</span> generalize enough that it can predict <span class="math inline">\(i\)</span> even without training on it? The RL then asks: is the model trained on <span class="math inline">\(\mathcal{D}\)</span>, which did train on <span class="math inline">\(i\)</span>, still worse than that?</p>
 <p>The training loss, IL, and RL can be in one of the four cases:</p>
@@ -127,6 +136,13 @@
           <div class="graffiti"></div>
           <div class="content">
 <p>Let's go back to the equation for <span class="math inline">\(\text{RL}_i\)</span>, where does <span class="math inline">\(\mathcal{D}_\text{ho}\)</span> come from?</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            With 10,000 instances, that would be 10,000 holdout models!
+          </div>
+          <div class="content">
 <p>Training one holdout model for each instance would be too expensive. Instead, we can use cross-fitting. We split <span class="math inline">\(\mathcal{D}\)</span> into two halves, <span class="math inline">\(\mathcal{D}_A\)</span> and <span class="math inline">\(\mathcal{D}_B\)</span>, and train a model on each:</p>
 <p><span class="math display">\[
 L[y_i \mid x_i; \mathcal{D}_{\text{ho}}] =
@@ -164,12 +180,26 @@ L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
 \theta_{\text{RL}} = \text{Finetune}(\theta_{\text{base}}, \mathcal{D}_{\text{RL}})
 \]</span></p>
 <p>The result, <span class="math inline">\(\theta_{\text{RL}}\)</span>, is Bob after his focused practice. Note that we don't start from random weights. We start at <span class="math inline">\(\theta_{\text{base}}\)</span> and, for each step, an optimizer nudges the weights to lower the loss on a batch of data points.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            LoRA is short for <em>Low-Rank Adaptation</em>.
+          </div>
+          <div class="content">
 <p>We can choose which weights are allowed to change:</p>
 <ol type="1">
 <li><strong>Full finetuning:</strong> all of the weights can change.</li>
 <li><strong>LoRA:</strong> the original weights <span class="math inline">\(W\)</span> are frozen, and we only learn a small update using two thin matrices, <span class="math inline">\(W&#39; = W + s \cdot BA\)</span>, where <span class="math inline">\(s\)</span> is a fixed scale.</li>
 </ol>
 <p>Note that this isn't the usual finetuning. Usually, we finetune on a new task or a new dataset. Here, the task is the same and the data points come from the same training set. Bob isn't learning a new subject, he is going back to certain questions in the same practice exam. This is why we can call this a residual round: the residual is what is left over, or what the model still hasn't learned.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            AdaBoost is a classic example: it puts more weight on the points that were misclassified.
+          </div>
+          <div class="content">
 <p>This idea is inspired by boosting, where each new model focuses on what the previous models got wrong. The difference is that boosting usually keeps all of the models and combines their predictions. Here, we only do one round and put what was learned back into a single model.</p>
           </div>
         </div>
@@ -215,6 +245,13 @@ L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
 <li><span class="math inline">\(\alpha = 1\)</span>: Bob after practice, which is what we normally use in finetuning.</li>
 </ul>
 <p>(Note: <span class="math inline">\(\alpha\)</span> is also a hyperparameter, and we choose it using the validation set, not the test set.)</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Think about it: what would \(\alpha &gt; 1\) mean?
+          </div>
+          <div class="content">
 <p>This is called linear weight interpolation, and it is one type of model merging. There are other ways of combining models:</p>
 <ol type="1">
 <li><strong>Souping:</strong> average the weights of several finetuned models,
@@ -237,7 +274,7 @@ L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
 <li><strong>Memorization hides points.</strong> If Bob memorized the answer, his training loss is low and the RL is negative. He won't practice that question, even if he can't answer similar ones.</li>
 </ul>
 <p>So essentially, Bob finds the questions he can still learn, practices on them, and keeps only as much of the change as helps.</p>
-<p>Everything we discussed here is tested on <a href="https://github.com/Mango-Cats/ginger">Ginger</a>, a Filipino G2P. You can read how it went in <a href="/pages/blog/zrygan_0004.html">Teaching Ginger what it hasn't learned yet</a>.</p>
+<p>Everything we discussed here is tested on <a href="https://github.com/Mango-Cats/ginger">Ginger</a>, a Filipino G2P. You can read how it went in <a href="/pages/blog/zrygan_0004.html">Reducible Loss, Part 2: Ginger Goes Back to Class</a>.</p>
           </div>
         </div>
       </section>
@@ -254,14 +291,50 @@ L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
         <span class="close-modal">&times;</span>
         <h2>References</h2>
         <div id="references-content">
-<ul>
-<li>Kaddour et al. (2023). <a href="https://arxiv.org/abs/2307.06440">No Train No Gain: Revisiting Efficient Training Algorithms For Transformer-based Language Models</a>. NeurIPS. <em>Compares RHO-LOSS with standard training under the same compute budget.</em></li>
-<li>Kozal et al. (2024). <a href="https://arxiv.org/abs/2404.04002">Continual Learning with Weight Interpolation</a>. <em>Interpolating between the weights before and after training on new data to reduce forgetting. Also permutes the weights first, which we do not do.</em></li>
-<li>Maiti et al. (2025). <a href="https://arxiv.org/abs/2511.13254">Souper-Model: How Simple Arithmetic Unlocks State-of-the-Art LLM Performance</a>. <em>Souping with non-uniform weights.</em></li>
-<li>Mindermann et al. (2022). <a href="https://arxiv.org/abs/2206.07137">Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt</a>. ICML. <em>The reducible holdout loss, the IL, and training the holdout models on two halves of the data (Section 4.2).</em></li>
-<li>Pratap et al. (2025). <a href="https://doi.org/10.1016/j.nlp.2025.100144">The fine art of fine-tuning: A structured review of advanced LLM fine-tuning techniques</a>. Natural Language Processing Journal, 11, 100144. <em>Review of finetuning methods.</em></li>
-<li>Wortsman et al. (2022). <a href="https://arxiv.org/abs/2203.05482">Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. ICML. <em>Souping by averaging, as in the formula above.</em></li>
-</ul>
+          <table>
+            <tr>
+              <td style="vertical-align: top">[KKNMK23]</td>
+              <td>
+                Jean Kaddour, Oscar Key, Piotr Nawrot, Pasquale Minervini, and Matt J. Kusner. <a href="https://arxiv.org/abs/2307.06440" target="_blank">No train no gain: Revisiting efficient training algorithms for transformer-based language models</a>. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2023.
+                <p><em>Compares RHO-LOSS with standard training under the same compute budget.</em></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[KWKW24]</td>
+              <td>
+                Jędrzej Kozal, Jan Wasilewski, Bartosz Krawczyk, and Michał Woźniak. <a href="https://arxiv.org/abs/2404.04002" target="_blank">Continual learning with weight interpolation</a>. <i>arXiv:2404.04002</i>, April 2024.
+                <p><em>Interpolating between the weights before and after training on new data to reduce forgetting. Also permutes the weights first, which we do not do.</em></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[MBG+25]</td>
+              <td>
+                Shalini Maiti, Amar Budhiraja, Bhavul Gauri, Gaurav Chaurasia, Anton Protopopov, Alexis Audran-Reiss, Michael Slater, Despoina Magka, Tatiana Shavrina, Roberta Raileanu, and Yoram Bachrach. <a href="https://arxiv.org/abs/2511.13254" target="_blank">Souper-model: How simple arithmetic unlocks state-of-the-art LLM performance</a>. <i>arXiv:2511.13254</i>, November 2025.
+                <p><em>Souping with non-uniform weights.</em></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[MBR+22]</td>
+              <td>
+                Sören Mindermann, Jan Brauner, Muhammed Razzak, Mrinank Sharma, Andreas Kirsch, Winnie Xu, Benedikt Höltgen, Aidan N. Gomez, Adrien Morisot, Sebastian Farquhar, and Yarin Gal. <a href="https://arxiv.org/abs/2206.07137" target="_blank">Prioritized training on points that are learnable, worth learning, and not yet learnt</a>. In <i>International Conference on Machine Learning (ICML)</i>, 2022.
+                <p><em>The reducible holdout loss, the IL, and training the holdout models on two halves of the data (Section 4.2).</em></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[PAK+25]</td>
+              <td>
+                Samar Pratap, Alston Richard Aranha, Divyanshu Kumar, Gautam Malhotra, Anantharaman Palacode Narayana Iyer, and Shylaja S.S. <a href="https://doi.org/10.1016/j.nlp.2025.100144" target="_blank">The fine art of fine-tuning: A structured review of advanced LLM fine-tuning techniques</a>. <i>Natural Language Processing Journal</i>, 11:100144, June 2025.
+                <p><em>Review of finetuning methods.</em></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[WIG+22]</td>
+              <td>
+                Mitchell Wortsman, Gabriel Ilharco, Samir Yitzhak Gadre, Rebecca Roelofs, Raphael Gontijo-Lopes, Ari S. Morcos, Hongseok Namkoong, Ali Farhadi, Yair Carmon, Simon Kornblith, and Ludwig Schmidt. <a href="https://arxiv.org/abs/2203.05482" target="_blank">Model soups: Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. In <i>International Conference on Machine Learning (ICML)</i>, 2022.
+                <p><em>Souping by averaging, as in the formula above.</em></p>
+              </td>
+            </tr>
+          </table>
         </div>
       </div>
     </div>

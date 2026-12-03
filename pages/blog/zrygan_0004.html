@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ginger Goes Back to Class - Zhean Ganituen</title>
+    <title>Reducible Loss, Part 2: Ginger Goes Back to Class - Zhean Ganituen</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/styles/tokens.css" />
@@ -15,11 +15,11 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="post-title">Ginger Goes Back to Class</h1>
+        <h1 class="post-title">Reducible Loss, Part 2: Ginger Goes Back to Class</h1>
         <div class="post-meta">
           <div class="post-date">Zhean Ganituen, May 20, 2026</div>
           <div class="post-tags">
-            Keywords: <i>Grapheme-to-Phoneme, Filipino, Learnability, Finetuning, McNemar's Test</i>
+            Keywords: <u class="main-keyword">Machine Learning</u>, <i>Reducible Holdout Loss, Data Selection, Grapheme-to-Phoneme, Filipino, McNemar's Test</i>
           </div>
         </div>
       </header>
@@ -29,6 +29,9 @@
         <div class="chapter-content">
           <div class="graffiti"></div>
           <div class="content">
+            <p style="display: none">
+              We test the ideas from Part 1 on Ginger, a small Transformer for Filipino grapheme-to-phoneme conversion. Selecting by reducible loss picked far fewer ambiguous words than selecting by highest loss, and the merged model improved slightly on the base model, though not significantly, while a control finetuned on all of the training data got a lower error rate. This post walks through the experiment, its significance tests, and possible reasons why.
+            </p>
 <p>In <a href="/pages/blog/zrygan_0003.html">a previous post</a>, we met Bob, a student who got some questions wrong in a practice exam. We talked about how Bob can find the questions he can still learn, practice on them, and keep only as much of the change as helps. Everything discussed here is tested on <a href="https://github.com/Mango-Cats/ginger">Ginger</a>.</p>
 <p>That sounds nice for Bob, but does it work on an actual model?</p>
           </div>
@@ -38,9 +41,18 @@
       <section>
         <h2 class="chapter-title">Background: Who is Ginger?</h2>
         <div class="chapter-content">
-          <div class="graffiti"></div>
+          <div class="graffiti">
+            G2P is a common building block of text-to-speech: a system has to know how to pronounce a word before it can say it.
+          </div>
           <div class="content">
-<p>Our main character is Ginger, a grapheme-to-phoneme (G2P) model for Filipino based on (Deri and Knight, 2016). This means that we give it the spelling of a word and it gives us how the word is pronounced. For instance, if we give it <em>perfecto</em>, it should give us <code>p e ɾ f e k t o</code>.</p>
+<p>Our main character is Ginger, a grapheme-to-phoneme (G2P) model for Filipino based on [DK16]. This means that we give it the spelling of a word and it gives us how the word is pronounced. For instance, if we give it <em>perfecto</em>, it should give us <code>p e ɾ f e k t o</code>.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            <code>ʔ</code> is the glottal stop, the catch in your throat in the middle of "uh-oh."
+          </div>
+          <div class="content">
 <p>Why is this a good place to test learnability? Because it has both kinds of hard questions:</p>
 <ol type="1">
 <li><strong>Hard but learnable.</strong> A word like <em>perfecto</em> has one pronunciation, but it is a loanword, so its spelling isn't like most of the other words.</li>
@@ -52,8 +64,8 @@
         <div class="chapter-content">
           <div class="graffiti"></div>
           <div class="content">
-<p>We use the Tagalog words from WikiPron (Lee et al., 2020), which is 18,238 rows after cleaning. We split these into 80% training (14,590 rows), 10% validation (1,824), and 10% test (1,824).</p>
-<p>Ginger is a small Transformer with 4 encoder and 4 decoder layers, following Yolchuyeva et al. (2019). We train it using cross-entropy and stop when the validation loss stops improving. We keep the weights from the epoch with the lowest validation loss and call them <span class="math inline">\(\theta_{\text{base}}\)</span>.</p>
+<p>We use the Tagalog words from WikiPron [LAG+20], which is 18,238 rows after cleaning. We split these into 80% training (14,590 rows), 10% validation (1,824), and 10% test (1,824).</p>
+<p>Ginger is a small Transformer with 4 encoder and 4 decoder layers, following [YNG19]. We train it using cross-entropy and stop when the validation loss stops improving. We keep the weights from the epoch with the lowest validation loss and call them <span class="math inline">\(\theta_{\text{base}}\)</span>.</p>
           </div>
         </div>
         <h3 class="chapter-title">How do we grade Ginger?</h3>
@@ -79,11 +91,22 @@
 <p><span class="math display">\[
 L[y_i \mid x_i; \mathcal{D}] = -\frac{1}{T_i} \sum_{t=1}^{T_i} \log p(y_{i,t} \mid y_{i,&lt;t}, x_i; \mathcal{D})
 \]</span></p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Giving the model the correct previous phonemes is called <em>teacher forcing</em>.
+          </div>
+          <div class="content">
 <p>Here, <span class="math inline">\(p(y_{i,t} \mid y_{i,&lt;t}, x_i; \mathcal{D})\)</span> is the probability that a model trained on <span class="math inline">\(\mathcal{D}\)</span> gives to the correct phoneme at position <span class="math inline">\(t\)</span>, given the spelling and the correct phonemes before it. If the model gives the correct phonemes a high probability, the loss is close to 0.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Note that we split by spelling and not by row. If <em>bata</em> <code>b a t a</code> is in <span class="math inline">\(\mathcal{D}_A\)</span> and <em>bata</em> <code>b a t a ʔ</code> is in <span class="math inline">\(\mathcal{D}_B\)</span>, then Alice has already seen the question with another answer!
+          </div>
+          <div class="content">
 <p>To get our hold-out model, we split the training set into two halves, <span class="math inline">\(\mathcal{D}_A\)</span> and <span class="math inline">\(\mathcal{D}_B\)</span>, train a model on each, and let each model score the half that it didn't see.</p>
-<blockquote>
-<p>Note that we split by spelling and not by row. If <em>bata</em> <code>b a t a</code> is in <span class="math inline">\(\mathcal{D}_A\)</span> and <em>bata</em> <code>b a t a ʔ</code> is in <span class="math inline">\(\mathcal{D}_B\)</span>, then Alice has already seen the question with another answer!</p>
-</blockquote>
 <p>We then get the top 20% of the training set by RL, which is 2,918 rows. This is our <span class="math inline">\(\mathcal{D}_{\text{RL}}\)</span>.</p>
           </div>
         </div>
@@ -146,12 +169,11 @@ L[y_i \mid x_i; \mathcal{D}] = -\frac{1}{T_i} \sum_{t=1}^{T_i} \log p(y_{i,t} \m
         </div>
         <h3 class="chapter-title">Which words have a high RL?</h3>
         <div class="chapter-content">
-          <div class="graffiti"></div>
+          <div class="graffiti">
+            This is a bit different from the "Ambiguous words" when we checked what we picked, since that one counts the pronunciations in the whole dataset.
+          </div>
           <div class="content">
 <p>Out of the 383 rows with an RL of more than 0.1, 40.5% have a spelling with more than one pronunciation in the training set. For the whole training set, this is only 11.0%.</p>
-<blockquote>
-<p>This is a bit different from the "Ambiguous words" when we checked what we picked, since that one counts the pronunciations in the whole dataset.</p>
-</blockquote>
 <p>Here are a few words with a high RL:</p>
 <table>
 <thead>
@@ -350,12 +372,26 @@ L[y_i \mid x_i; \mathcal{D}] = -\frac{1}{T_i} \sum_{t=1}^{T_i} \log p(y_{i,t} \m
           <div class="graffiti"></div>
           <div class="content">
 <p>Bob's score went up, but maybe he just got lucky on the real exam. How do we know if the change is something more than that?</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Words that both models get right, or both get wrong, can't tell them apart. So, the test ignores them.
+          </div>
+          <div class="content">
 <p>Both models answer the same 1,824 test words, so we can use McNemar's test. If the merged model isn't really better or worse than the base model, then each of these words is like a coin flip: it's equally likely to be gained or forgotten.</p>
 <p>Let <span class="math inline">\(b\)</span> be the number of words gained and <span class="math inline">\(c\)</span> be the number of words forgotten. The probability of getting a split that is at least as uneven as ours is:</p>
 <p><span class="math display">\[
 p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
 \]</span></p>
 <p>For <span class="math inline">\(\theta_{\text{RL}}\)</span>, we have <span class="math inline">\(b = 51\)</span> and <span class="math inline">\(c = 33\)</span>. So we're asking: if we flip a coin 84 times, how likely is it to get a split at least as uneven as 51 and 33?</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            The confidence intervals (CI) are approximate (Wald), while the <span class="math inline">\(p\)</span>-values are exact. This is why the first interval just touches 0.
+          </div>
+          <div class="content">
 <table>
 <thead>
 <tr class="header">
@@ -383,10 +419,14 @@ p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>The confidence intervals (CI) are approximate (Wald), while the <span class="math inline">\(p\)</span>-values are exact. This is why the first interval just touches 0.</p>
-</blockquote>
 <p>Using the usual cutoff of 0.05, the change from <span class="math inline">\(\theta_{\text{base}}\)</span> to <span class="math inline">\(\theta_{\text{RL}}\)</span> is <strong>not</strong> statistically significant, although it's close. The change to <span class="math inline">\(\theta_{\text{all}}\)</span> is. However, we did two tests, so we should be stricter. With a Bonferroni correction, the cutoff becomes <span class="math inline">\(0.05 / 2 = 0.025\)</span>, and neither of them passes.</p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Absence of evidence is not evidence of absence!
+          </div>
+          <div class="content">
 <p>Does this mean that merging did nothing? No. It means that we don't have enough evidence to say that it wasn't luck. Also, there are a few things that this test doesn't tell us:</p>
 <ul>
 <li><strong>It doesn't compare <span class="math inline">\(\theta_{\text{RL}}\)</span> with <span class="math inline">\(\theta_{\text{all}}\)</span>.</strong> One having a smaller <span class="math inline">\(p\)</span>-value than the other doesn't mean that it's better. For this, we need their answers on each word, which we didn't save.</li>
@@ -405,7 +445,7 @@ p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
           <div class="content">
 <p>We can't say for sure, but here are a few possible reasons:</p>
 <ol type="1">
-<li><strong>There wasn't much left to learn.</strong> The base model was trained for 39 epochs on the same words, so most of them are already learned. In RHO-LOSS (Mindermann et al., 2022), the points are picked <em>while</em> the model is training, when there are still a lot of unlearned points. We only did this after.</li>
+<li><strong>There wasn't much left to learn.</strong> The base model was trained for 39 epochs on the same words, so most of them are already learned. In RHO-LOSS [MBR+22], the points are picked <em>while</em> the model is training, when there are still a lot of unlearned points. We only did this after.</li>
 <li><strong>Top 20% was too much.</strong> Only 2.6% of the words have an RL of more than 0.1, but we asked for 20%. To fill the rest, we had to go all the way down to an RL of around 0.001, which is basically 0. Recall that an RL of 0 could mean that the word is already learned (case 1). In other words, we asked Bob for a fixed number of questions to practice, so he filled the list with questions that he may already know.</li>
 <li><strong>A high RL doesn't guarantee that a word can be learned.</strong> Around 40% of the words with an RL of more than 0.1 have more than one pronunciation in the training set. Both pronunciations of <em>zi</em> have a high RL, so they look like case 2, or learnable and not yet learned. But the spelling can't tell us which of the two we want. Even for a word like <em>inso</em>, we can't tell from the RL alone if it's because Ginger can still learn it or because of randomness.</li>
 <li><strong>Ginger is small.</strong> Picking points makes the most sense if the data is large and noisy and the training is expensive. For Ginger, an epoch on a T4 GPU takes around 9 seconds, while training our two holdout models took 740 seconds. We spent more on picking the words than on teaching them!</li>
@@ -426,14 +466,44 @@ p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
         <span class="close-modal">&times;</span>
         <h2>References</h2>
         <div id="references-content">
-<ul>
-<li>Deri and Knight (2016). <a href="https://aclanthology.org/P16-1038/">Grapheme-to-Phoneme Models for (Almost) Any Language</a>. ACL.</li>
-<li>Kaddour et al. (2023). <a href="https://arxiv.org/abs/2307.06440">No Train No Gain: Revisiting Efficient Training Algorithms For Transformer-based Language Models</a>. NeurIPS.</li>
-<li>Lee et al. (2020). <a href="https://aclanthology.org/2020.lrec-1.521/">Massively Multilingual Pronunciation Modeling with WikiPron</a>. LREC.</li>
-<li>Mindermann et al. (2022). <a href="https://arxiv.org/abs/2206.07137">Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt</a>. ICML.</li>
-<li>Wortsman et al. (2022). <a href="https://arxiv.org/abs/2203.05482">Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. ICML.</li>
-<li>Yolchuyeva et al. (2019). <a href="https://arxiv.org/abs/2004.06338">Transformer based Grapheme-to-Phoneme Conversion</a>. INTERSPEECH.</li>
-</ul>
+          <table>
+            <tr>
+              <td style="vertical-align: top">[DK16]</td>
+              <td>
+                Aliya Deri and Kevin Knight. <a href="https://aclanthology.org/P16-1038/" target="_blank">Grapheme-to-phoneme models for (almost) any language</a>. In <i>Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics</i>, pages 399-408, Berlin, Germany, August 2016.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[KKNMK23]</td>
+              <td>
+                Jean Kaddour, Oscar Key, Piotr Nawrot, Pasquale Minervini, and Matt J. Kusner. <a href="https://arxiv.org/abs/2307.06440" target="_blank">No train no gain: Revisiting efficient training algorithms for transformer-based language models</a>. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2023.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[LAG+20]</td>
+              <td>
+                Jackson L. Lee, Lucas F. E. Ashby, M. Elizabeth Garza, Yeonju Lee-Sikka, Sean Miller, Alan Wong, Arya D. McCarthy, and Kyle Gorman. <a href="https://aclanthology.org/2020.lrec-1.521/" target="_blank">Massively multilingual pronunciation modeling with WikiPron</a>. In <i>Proceedings of the Twelfth Language Resources and Evaluation Conference</i>, pages 4223-4228, Marseille, France, May 2020.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[MBR+22]</td>
+              <td>
+                Sören Mindermann, Jan Brauner, Muhammed Razzak, Mrinank Sharma, Andreas Kirsch, Winnie Xu, Benedikt Höltgen, Aidan N. Gomez, Adrien Morisot, Sebastian Farquhar, and Yarin Gal. <a href="https://arxiv.org/abs/2206.07137" target="_blank">Prioritized training on points that are learnable, worth learning, and not yet learnt</a>. In <i>International Conference on Machine Learning (ICML)</i>, 2022.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[WIG+22]</td>
+              <td>
+                Mitchell Wortsman, Gabriel Ilharco, Samir Yitzhak Gadre, Rebecca Roelofs, Raphael Gontijo-Lopes, Ari S. Morcos, Hongseok Namkoong, Ali Farhadi, Yair Carmon, Simon Kornblith, and Ludwig Schmidt. <a href="https://arxiv.org/abs/2203.05482" target="_blank">Model soups: Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</a>. In <i>International Conference on Machine Learning (ICML)</i>, 2022.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[YNG19]</td>
+              <td>
+                Sevinj Yolchuyeva, Géza Németh, and Bálint Gyires-Tóth. <a href="https://arxiv.org/abs/2004.06338" target="_blank">Transformer based grapheme-to-phoneme conversion</a>. In <i>INTERSPEECH</i>, 2019.
+              </td>
+            </tr>
+          </table>
         </div>
       </div>
     </div>
