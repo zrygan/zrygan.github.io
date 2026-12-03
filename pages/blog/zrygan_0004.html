@@ -45,7 +45,7 @@
             G2P is a common building block of text-to-speech: a system has to know how to pronounce a word before it can say it.
           </div>
           <div class="content">
-<p>Our main character is Ginger, a grapheme-to-phoneme (G2P) model for Filipino based on [DK16]. This means that we give it the spelling of a word and it gives us how the word is pronounced. For instance, if we give it <em>perfecto</em>, it should give us <code>p e ɾ f e k t o</code>.</p>
+<p>Our main character is Ginger, a grapheme-to-phoneme (G2P) model for Filipino. This means that we give it the spelling of a word and it gives us how the word is pronounced. For instance, if we give it <em>perfecto</em>, it should give us <code>p e ɾ f e k t o</code>.</p>
           </div>
         </div>
         <div class="chapter-content">
@@ -64,8 +64,8 @@
         <div class="chapter-content">
           <div class="graffiti"></div>
           <div class="content">
-<p>We use the Tagalog words from WikiPron [LAG+20], which is 18,238 rows after cleaning. We split these into 80% training (14,590 rows), 10% validation (1,824), and 10% test (1,824).</p>
-<p>Ginger is a small Transformer with 4 encoder and 4 decoder layers, following [YNG19]. We train it using cross-entropy and stop when the validation loss stops improving. We keep the weights from the epoch with the lowest validation loss and call them <span class="math inline">\(\theta_{\text{base}}\)</span>.</p>
+<p>We use the Tagalog words from WikiPron, which is 18,238 rows after cleaning. We split these into 80% training (14,590 rows), 10% validation (1,824), and 10% test (1,824).</p>
+<p>Ginger is a small Transformer with 4 encoder and 4 decoder layers. We train it using cross-entropy and stop when the validation loss stops improving. We keep the weights from the epoch with the lowest validation loss and call them <span class="math inline">\(\theta_{\text{base}}\)</span>.</p>
           </div>
         </div>
         <h3 class="chapter-title">How do we grade Ginger?</h3>
@@ -445,7 +445,7 @@ p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
           <div class="content">
 <p>We can't say for sure, but here are a few possible reasons:</p>
 <ol type="1">
-<li><strong>There wasn't much left to learn.</strong> The base model was trained for 39 epochs on the same words, so most of them are already learned. In RHO-LOSS [MBR+22], the points are picked <em>while</em> the model is training, when there are still a lot of unlearned points. We only did this after.</li>
+<li><strong>There wasn't much left to learn.</strong> The base model was trained for 39 epochs on the same words, so most of them are already learned. In RHO-LOSS, the points are picked <em>while</em> the model is training, when there are still a lot of unlearned points. We only did this after.</li>
 <li><strong>Top 20% was too much.</strong> Only 2.6% of the words have an RL of more than 0.1, but we asked for 20%. To fill the rest, we had to go all the way down to an RL of around 0.001, which is basically 0. Recall that an RL of 0 could mean that the word is already learned (case 1). In other words, we asked Bob for a fixed number of questions to practice, so he filled the list with questions that he may already know.</li>
 <li><strong>A high RL doesn't guarantee that a word can be learned.</strong> Around 40% of the words with an RL of more than 0.1 have more than one pronunciation in the training set. Both pronunciations of <em>zi</em> have a high RL, so they look like case 2, or learnable and not yet learned. But the spelling can't tell us which of the two we want. Even for a word like <em>inso</em>, we can't tell from the RL alone if it's because Ginger can still learn it or because of randomness.</li>
 <li><strong>Ginger is small.</strong> Picking points makes the most sense if the data is large and noisy and the training is expensive. For Ginger, an epoch on a T4 GPU takes around 9 seconds, while training our two holdout models took 740 seconds. We spent more on picking the words than on teaching them!</li>

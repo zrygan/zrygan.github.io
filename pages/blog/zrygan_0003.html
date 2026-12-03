@@ -238,13 +238,19 @@ L[y_i \mid x_i; \mathcal{D}_A] &amp; \text{if } i \in \mathcal{D}_B
 <p><span class="math display">\[
 \theta(\alpha) = \theta_{\text{base}} + \alpha(\theta_{\text{RL}} - \theta_{\text{base}}) = (1 - \alpha)\theta_{\text{base}} + \alpha\theta_{\text{RL}}
 \]</span></p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Note: <span class="math inline">\(\alpha\)</span> is also a hyperparameter, and we choose it using the validation set, not the test set.
+          </div>
+          <div class="content">
 <p>Here, <span class="math inline">\(\theta_{\text{RL}} - \theta_{\text{base}}\)</span> is everything that changed during finetuning, and <span class="math inline">\(\alpha\)</span> is how much of that change we keep:</p>
 <ul>
 <li><span class="math inline">\(\alpha = 0\)</span>: the original Bob.</li>
 <li><span class="math inline">\(\alpha = 0.5\)</span>: we keep half of the change.</li>
 <li><span class="math inline">\(\alpha = 1\)</span>: Bob after practice, which is what we normally use in finetuning.</li>
 </ul>
-<p>(Note: <span class="math inline">\(\alpha\)</span> is also a hyperparameter, and we choose it using the validation set, not the test set.)</p>
           </div>
         </div>
         <div class="chapter-content">
