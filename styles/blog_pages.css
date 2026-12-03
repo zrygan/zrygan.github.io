@@ -129,13 +129,16 @@ a {
 }
 a:hover { color: var(--clr-accent-compl); text-decoration: underline; }
 
+/* Inline code is mostly pronunciations: Inter covers IPA, the mono font does not */
 code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: var(--blog-text);
-  color: var(--clr-accent-light);
-  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--font-sans);
+  font-size: 0.95em;
+  word-spacing: 0.1em;
+  background: var(--clr-accent-dim);
+  color: var(--blog-text);
+  padding: 0.1em 0.35em;
   border-radius: var(--r-sm);
+  white-space: nowrap;
 }
 
 pre {
@@ -146,7 +149,14 @@ pre {
   overflow-x: auto;
   margin: var(--sp-6) 0;
 }
-pre code { background: transparent; padding: 0; color: var(--clr-text); }
+pre code {
+  font-family: var(--font-mono);
+  word-spacing: normal;
+  white-space: pre;
+  background: transparent;
+  padding: 0;
+  color: var(--clr-text);
+}
 
 .back-home-btn {
   position: fixed;
