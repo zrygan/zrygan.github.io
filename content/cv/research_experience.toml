@@ -19,13 +19,13 @@ Publications: [1], [2], [4], [8]
 [[entry]]
 date = 'Feb 2026–May 2026'
 text = '''
-**Learnability Analysis of Filipino Grapheme-to-Phoneme Models**
+**Reducible-Loss Data Selection for Filipino Grapheme-to-Phoneme Models**
 
 Independent project
 
-- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion, reaching 1.05% multi-reference phoneme error rate on 1,824 test words, against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger) (single-seed runs).
-- Built a two-stage fine-tuning experiment testing whether reducible loss, estimated with cross-fitted holdout models, selects learnable training examples: a second stage on the selected rows did not outperform an equal-step control on all rows (McNemar p = 0.23), and 41% of the selected rows were spellings with several listed pronunciations, against 13% of the training set.
-- Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that 75 of the fine-tuned model's 111 remaining word errors differ only in the glottal stop.
+- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion on 22,205 WikiPron words, reaching 1.04% multi-reference phoneme error rate on 1,824 test words (mean of three seeds), against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger).
+- Built a two-stage fine-tuning experiment testing whether reducible loss, estimated with cross-fitted holdout models, selects learnable training examples: over three seeds, a second stage on the top 20% of rows by reducible loss matched an equal-step control on all rows (1.05% vs. 1.04%; difference 95% CI −0.09 to +0.11 points), and 89–93% of the rows with the highest reducible loss were spellings with several listed pronunciations, against 13% of the training set.
+- Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that about two-thirds of the fine-tuned model's remaining word errors differ only in the glottal stop.
 '''
 
 [[entry]]
