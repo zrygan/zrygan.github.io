@@ -5,6 +5,7 @@ text = 'A comprehensive list of my projects is available on my GitHub.'
 
 [[entry]]
 date = 'Aug 2025–'
+tags = ['Go', 'Interpreters', 'Lexing & Parsing']
 text = '''
 **Symbolang** [github.com/zrygan/symbolang](https://github.com/zrygan/symbolang)
 
@@ -13,10 +14,9 @@ Implemented a parser, lexer, and interpreter for a simple emoji-based programmin
 
 [[entry]]
 date = 'Feb 2025; Apr 2025–'
+tags = ['Rust', 'Python', '2D Ray Tracing', 'Computer Graphics']
 text = '''
 **Raytracer** [github.com/zrygan/Raytracer](https://github.com/zrygan/Raytracer)
 
-Developed a Python-based (rewritten in Rust) project exploring core concepts in two-dimensional ray tracing algorithms, featuring support for simple emitters and absorbers.
-
-Implemented geometric and numerical algorithms—including parametric equations, linear spaces, and trigonometric calculations—to simulate light-object interactions and spatial behavior accurately.
+Implemented a 2D ray tracer in Python (rewritten in Rust) supporting simple emitters and absorbers using parametric ray–object intersection geometry.
 '''

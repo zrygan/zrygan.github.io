@@ -27,10 +27,13 @@ const dateParts = (date) =>
     .map((part) => `<span class="date-part">${part}</span>`)
     .join("");
 
-function entryRow({ date, text }, labels) {
+function entryRow({ date, text, tags = [] }, labels) {
   const dateClass = labels ? "entry-date entry-label" : "entry-date";
   const dateBox = date ? `<div class="${dateClass}" lang="en">${labels ? date : dateParts(date)}</div>` : "";
-  return `<div class="entry-row">${dateBox}<div class="entry-content">${marked.parse(text)}</div></div>`;
+  const tagBox = tags.length
+    ? `<div class="entry-tags">${tags.map((t) => `<span class="entry-tag">${t}</span>`).join("")}</div>`
+    : "";
+  return `<div class="entry-row">${dateBox}<div class="entry-content">${marked.parse(text)}${tagBox}</div></div>`;
 }
 
 function section(id, { title = tabName(id), text, items, entry = [], labels }) {

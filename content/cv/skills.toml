@@ -12,7 +12,7 @@ text = 'C, C++, Go, OCaml, Python, Java, Kotlin, Rust'
 
 [[entry]]
 date = 'ML Libraries'
-text = 'PyTorch, Hugging Face Transformers, PEFT'
+text = 'PyTorch, Hugging Face Transformers, PEFT, TRL'
 
 [[entry]]
 date = 'Other Programming'

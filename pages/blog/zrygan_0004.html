@@ -19,7 +19,7 @@
         <div class="post-meta">
           <div class="post-date">Zhean Ganituen, May 20, 2026</div>
           <div class="post-tags">
-            Keywords: <u class="main-keyword">Machine Learning</u>, <i>Reducible Holdout Loss, Data Selection, Grapheme-to-Phoneme, Filipino, ByT5, McNemar's Test</i>
+            Keywords: <u class="main-keyword">Machine Learning</u>, <i>Reducible Holdout Loss, Data Selection, Grapheme-to-Phoneme, Filipino, ByT5</i>
           </div>
         </div>
       </header>
@@ -365,75 +365,6 @@ L[y_i \mid x_i; \mathcal{D}] = -\frac{1}{T_i} \sum_{t=1}^{T_i} \log p(y_{i,t} \m
 </tbody>
 </table>
 <p>The loanwords, which are the ones we were hoping to teach, got worse with <span class="math inline">\(\theta_{\text{RL}}\)</span>. The words that differ by a glottal stop (<code>ʔ</code>) got better, but these are ambiguous. There are only 73 loanwords and 71 words that differ by <code>ʔ</code> in this table, so let's not read too much into it.</p>
-          </div>
-        </div>
-        <h3 class="chapter-title">Could this just be luck?</h3>
-        <div class="chapter-content">
-          <div class="graffiti"></div>
-          <div class="content">
-<p>Bob's score went up, but maybe he just got lucky on the real exam. How do we know if the change is something more than that?</p>
-          </div>
-        </div>
-        <div class="chapter-content">
-          <div class="graffiti">
-            Words that both models get right, or both get wrong, can't tell them apart. So, the test ignores them.
-          </div>
-          <div class="content">
-<p>Both models answer the same 1,824 test words, so we can use McNemar's test. If the merged model isn't really better or worse than the base model, then each of these words is like a coin flip: it's equally likely to be gained or forgotten.</p>
-<p>Let <span class="math inline">\(b\)</span> be the number of words gained and <span class="math inline">\(c\)</span> be the number of words forgotten. The probability of getting a split that is at least as uneven as ours is:</p>
-<p><span class="math display">\[
-p = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} \left(\frac{1}{2}\right)^{b+c}
-\]</span></p>
-<p>For <span class="math inline">\(\theta_{\text{RL}}\)</span>, we have <span class="math inline">\(b = 51\)</span> and <span class="math inline">\(c = 33\)</span>. So we're asking: if we flip a coin 84 times, how likely is it to get a split at least as uneven as 51 and 33?</p>
-          </div>
-        </div>
-        <div class="chapter-content">
-          <div class="graffiti">
-            The confidence intervals (CI) are approximate (Wald), while the <span class="math inline">\(p\)</span>-values are exact. This is why the first interval just touches 0.
-          </div>
-          <div class="content">
-<table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Compared with <span class="math inline">\(\theta_{\text{base}}\)</span></th>
-<th style="text-align: right;">Gained</th>
-<th style="text-align: right;">Forgotten</th>
-<th style="text-align: right;">Change in word accuracy (95% CI)</th>
-<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\theta_{\text{RL}}\)</span>, merged</td>
-<td style="text-align: right;">51</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">+0.99 points (0.00 to 1.97)</td>
-<td style="text-align: right;">0.063</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\theta_{\text{all}}\)</span>, merged</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">42</td>
-<td style="text-align: right;">+1.21 points (0.10 to 2.31)</td>
-<td style="text-align: right;">0.041</td>
-</tr>
-</tbody>
-</table>
-<p>Using the usual cutoff of 0.05, the change from <span class="math inline">\(\theta_{\text{base}}\)</span> to <span class="math inline">\(\theta_{\text{RL}}\)</span> is <strong>not</strong> statistically significant, although it's close. The change to <span class="math inline">\(\theta_{\text{all}}\)</span> is. However, we did two tests, so we should be stricter. With a Bonferroni correction, the cutoff becomes <span class="math inline">\(0.05 / 2 = 0.025\)</span>, and neither of them passes.</p>
-          </div>
-        </div>
-        <div class="chapter-content">
-          <div class="graffiti">
-            Absence of evidence is not evidence of absence!
-          </div>
-          <div class="content">
-<p>Does this mean that merging did nothing? No. It means that we don't have enough evidence to say that it wasn't luck. Also, there are a few things that this test doesn't tell us:</p>
-<ul>
-<li><strong>It doesn't compare <span class="math inline">\(\theta_{\text{RL}}\)</span> with <span class="math inline">\(\theta_{\text{all}}\)</span>.</strong> One having a smaller <span class="math inline">\(p\)</span>-value than the other doesn't mean that it's better. For this, we need their answers on each word, which we didn't save.</li>
-<li><strong>It is about words and not phonemes.</strong> It checks if the whole word is right or wrong, so it doesn't test the change in PER.</li>
-<li><strong>It doesn't include the randomness of training.</strong> It only tells us about the choice of test words. A different seed could give us a different answer.</li>
-<li><strong>It assumes that the test words are independent.</strong> Some spellings appear more than once (1,824 rows, but 1,803 spellings), so the <span class="math inline">\(p\)</span>-values may be a bit too small.</li>
-</ul>
           </div>
         </div>
       </section>

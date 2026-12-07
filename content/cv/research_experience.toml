@@ -2,15 +2,29 @@
 # so update them whenever a publication is added or reordered.
 
 [[entry]]
+date = 'Dec 2026'
+tags = ['Post-Training', 'LoRA', 'DPO', 'GRPO', 'Filipino GEC']
+text = '''
+**LLM Post-Training for Filipino Grammatical Error Correction**
+
+Independent project
+
+- Fine-tuned [Sailor2-1B](https://huggingface.co/sail/Sailor2-1B) on 50,000 Tagalog sentences with LoRA SFT, reaching 0.9203 F<sub>0.5</sub> (6.50% false alarms) on a 2,000-sentence synthetic test set and outperforming 5-shot prompting (0.1812) and rule baselines modeled on my earlier [LanguageTool rules](https://github.com/zrygan/LanguageTool-Case-Study) (0.6825; 0.7736 with gold POS on UD Tagalog).
+- Benchmarked on-policy DPO and verifiable-reward GRPO, achieving 0.9013 and 0.9167 F<sub>0.5</sub> on the synthetic test set.
+- Evaluated on 264 human-verified unseen Tagalog sentences, where SFT and GRPO reached 0.5128 F<sub>0.5</sub> (2.21% false alarms) and DPO reached 0.4575 F<sub>0.5</sub>, outperforming 5-shot prompting (0.0499) and a POS + word-level LID rule baseline (0.2008).
+'''
+
+[[entry]]
 date = 'Aug 2025–'
+tags = ['LLM-as-Annotator', 'Tabular ML', 'Imbalanced Learning', 'Explainable ML', 'Phonetic Similarity']
 text = '''
 **Confusable Drug Detection in Filipino**
 
 Adviser: Nathaniel Oco
 
-- **LLM-as-annotator:** designed and validated [walter](https://github.com/Mango-Cats/walter), which labels confusable drug names using a pharmacist-persona prompt and passed the alternative annotator test against two pharmacists and a lay annotator (Cohen's κ = 0.83–0.85 with the pharmacists).
+- Designed and validated [walter](https://github.com/Mango-Cats/walter), an LLM-as-annotator that labels confusable drug names using a pharmacist-persona prompt and passed the alternative annotator test against two pharmacists and a lay annotator (Cohen's κ = 0.83–0.85 with the pharmacists).
 - Benchmarked logistic regression, gradient boosting (LightGBM, XGBoost, CatBoost) and tabular foundation models (Mitra, TabICL) for confusable pair detection under class imbalance.
-- Compared glass-box models (Explainable Boosting Machines and a monotone additive model) with black-box ones: the monotone model reached 0.578 AUPRC against 0.585 for CatBoost, a difference that was not significant (p = 0.62).
+- Compared glass-box models (Explainable Boosting Machines and a monotone additive model) against black-box ones: the monotone model reached 0.578 AUPRC vs. 0.585 for CatBoost (not significant, *p* = 0.62).
 - Wrote [pho](https://github.com/Mango-Cats/pho), a Rust library of string and phonetic similarity algorithms with a weighted ensemble whose weights are learned by a genetic algorithm.
 
 Publications: [1], [2], [4], [8]
@@ -18,18 +32,20 @@ Publications: [1], [2], [4], [8]
 
 [[entry]]
 date = 'Feb 2026–May 2026'
+tags = ['Reducible Loss', 'Data Selection', 'G2P']
 text = '''
 **Reducible-Loss Data Selection for Filipino Grapheme-to-Phoneme Models**
 
 Independent project
 
 - Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion on 22,205 WikiPron words, reaching 1.04% multi-reference phoneme error rate on 1,824 test words (mean of three seeds), against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger).
-- Built a two-stage fine-tuning experiment testing whether reducible loss, estimated with cross-fitted holdout models, selects learnable training examples: over three seeds, a second stage on the top 20% of rows by reducible loss matched an equal-step control on all rows (1.05% vs. 1.04%; difference 95% CI −0.09 to +0.11 points), and 89–93% of the rows with the highest reducible loss were spellings with several listed pronunciations, against 13% of the training set.
+- Tested reducible-loss data selection (via cross-fitted holdout models) in a two-stage fine-tuning setup: training on the top 20% of rows matched an equal-step all-data control (1.05% vs. 1.04% PER; 95% CI −0.09 to +0.11), as 89–93% of top-reducible-loss rows were multi-pronunciation spellings (vs. 13% of the training set).
 - Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that about two-thirds of the fine-tuned model's remaining word errors differ only in the glottal stop.
 '''
 
 [[entry]]
 date = 'Oct 2025–Mar 2026'
+tags = ['Orthographic Nativization', 'Rule-Based NLP', 'G2P', 'Phonology']
 text = '''
 **Orthographic Nativization for Filipino**
 
@@ -44,6 +60,7 @@ Publications: [3]
 
 [[entry]]
 date = 'Feb 2025–Apr 2025'
+tags = ['Formal Grammars', 'Attribute Grammars', 'Rule-Based NLP', 'Error Checking']
 text = '''
 **Error Checking for Tagalog and Bikol**
 

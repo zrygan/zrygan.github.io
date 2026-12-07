@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Jack of All Trades to a Master of "Nang" - Zhean Ganituen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* -- Design tokens (from zrygan.github.io/styles/tokens.css & blog_pages.css) -- */
+      :root {
+        --clr-bg:            #07070f;
+        --clr-bg-elevated:   #0d0d1c;
+        --glass-bg:          rgba(255, 255, 255, 0.042);
+        --glass-bg-hover:    rgba(255, 255, 255, 0.075);
+        --glass-border:      rgba(255, 255, 255, 0.09);
+        --glass-highlight:   rgba(255, 255, 255, 0.16);
+        --clr-accent:        #2957ff;
+        --clr-accent-compl:  #ffad00;
+        --clr-accent-dim:    #2957ff18;
+        --clr-accent-glow:   #2957ff61;
+        --clr-accent-light:  #577CFF;
+        --clr-border-accent: rgba(0, 82, 255, 0.26);
+        --clr-on-accent:     #ffffff;
+
+        --blog-page-bg:      #ffffff;
+        --blog-surface:      #ffffff;
+        --blog-surface-soft: #f7f9ff;
+        --blog-text:         #000000;
+        --blog-muted:        #4f6289;
+        --blog-border:       rgba(0, 82, 255, 0.26);
+
+        --font-sans:  'Inter', Helvetica, Arial, sans-serif;
+        --font-mono:  'Fragment Mono', 'Courier New', monospace;
+
+        --sp-1:  0.25rem;
+        --sp-2:  0.5rem;
+        --sp-3:  0.75rem;
+        --sp-4:  1rem;
+        --sp-5:  1.25rem;
+        --sp-6:  1.5rem;
+        --sp-8:  2rem;
+        --sp-10: 2.5rem;
+        --sp-12: 3rem;
+        --sp-16: 4rem;
+
+        --r-sm:  3px;
+        --r-md:  8px;
+        --r-lg: 16px;
+
+        --t-fast: 120ms ease;
+        --t-base: 240ms ease;
+
+        --max-width: 900px;
+      }
+
+      ::selection      { background: var(--clr-accent-compl); color: var(--clr-bg); }
+      ::-moz-selection { background: var(--clr-accent-compl); color: var(--clr-bg); }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      html, body { margin: 0; padding: 0; }
+
+      body {
+        --clr-bg-elevated: var(--blog-surface-soft);
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(22, 35, 62, 0.18);
+        --glass-highlight: rgba(255, 255, 255, 0.95);
+        --clr-text: var(--blog-text);
+        --clr-border-accent: var(--blog-border);
+
+        background: var(--blog-page-bg);
+        color: var(--clr-text);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding: var(--sp-16) var(--sp-8);
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+
+      /* -- Post header -------------------------------------------- */
+      header {
+        text-align: left;
+        margin-bottom: var(--sp-10);
+        padding-left: 230px; /* graffiti col (200px) + gap (30px) */
+      }
+
+      h1.post-title {
+        font-family: var(--font-sans);
+        font-size: 2rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--clr-text);
+        margin: 0 0 var(--sp-3) 0;
+        line-height: 1.2;
+      }
+
+      .post-meta {
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        color: var(--blog-text);
+      }
+      .post-date, .post-tags { margin: var(--sp-1) 0; }
+      .main-keyword { text-underline-offset: 3px; }
+
+      /* -- Section headings --------------------------------------- */
+      h2.chapter-title {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--clr-accent-light);
+        border-bottom: 1px solid var(--clr-border-accent);
+        padding-bottom: var(--sp-2);
+        margin: var(--sp-10) 0 var(--sp-5) 230px;
+      }
+
+      h3.chapter-title {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        color: var(--clr-accent-light);
+        border-bottom: 1px solid var(--clr-border-accent);
+        padding-bottom: var(--sp-2);
+        margin: var(--sp-6) 0 var(--sp-4) 230px;
+      }
+
+      /* -- Two-column graffiti layout ----------------------------- */
+      .chapter-content {
+        display: flex;
+        margin-bottom: var(--sp-5);
+      }
+
+      .graffiti {
+        width: 200px;
+        flex-shrink: 0;
+        text-align: right;
+        color: var(--blog-muted);
+        font-family: var(--font-sans);
+        font-style: italic;
+        font-size: 0.84rem;
+        padding-right: var(--sp-4);
+        line-height: 1.55;
+      }
+
+      .content {
+        flex-grow: 1;
+        min-width: 0;
+        padding-left: var(--sp-4);
+        font-family: var(--font-sans);
+        font-size: 0.98rem;
+        color: var(--clr-text);
+        line-height: 1.72;
+      }
+
+      .content p { margin: 0 0 var(--sp-4) 0; }
+      .content ul, .content ol { margin: 0 0 var(--sp-4) 0; padding-left: 1.35rem; }
+      .content li { margin-bottom: var(--sp-2); }
+
+      blockquote {
+        border-left: 2px solid var(--clr-accent);
+        padding-left: var(--sp-4);
+        margin: var(--sp-4) 0;
+        color: var(--blog-text);
+        font-style: italic;
+      }
+
+      a {
+        color: var(--clr-accent-light);
+        text-decoration: none;
+        transition: color var(--t-fast);
+      }
+      a:hover { color: var(--clr-accent-compl); text-decoration: underline; }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        background: var(--clr-accent-dim);
+        color: var(--blog-text);
+        padding: 0.1em 0.35em;
+        border-radius: var(--r-sm);
+        white-space: nowrap;
+      }
+
+      pre {
+        background: var(--clr-bg-elevated);
+        border: 1px solid var(--clr-border-accent);
+        border-radius: var(--r-md);
+        padding: var(--sp-4) var(--sp-5);
+        overflow-x: auto;
+        margin: var(--sp-5) 0;
+      }
+      pre code {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        white-space: pre;
+        background: transparent;
+        padding: 0;
+      }
+
+      /* -- Tables & Math ------------------------------------------ */
+      .content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        margin: var(--sp-5) 0;
+        font-size: 0.86rem;
+      }
+      .content th, .content td {
+        border-bottom: 1px solid var(--clr-border-accent);
+        padding: var(--sp-2) var(--sp-3);
+        vertical-align: top;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .content th {
+        font-weight: 600;
+        color: var(--blog-muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+      }
+      .content tr.highlight-row td {
+        background: var(--clr-accent-dim);
+        font-weight: 600;
+      }
+      .num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.86rem; text-align: right !important; }
+      .content mjx-container[display="true"] {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      /* -- Floating controls & modals ----------------------------- */
+      .back-to-top-btn,
+      .contents-btn,
+      .references-btn {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        padding: var(--sp-2) var(--sp-3);
+        border-radius: var(--r-md);
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+        cursor: pointer;
+        position: fixed;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid var(--clr-border-accent);
+        color: var(--blog-text);
+        box-shadow: 0 8px 24px rgba(0, 82, 255, 0.12);
+        transition: color var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+      }
+      .contents-btn { top: var(--sp-5); right: var(--sp-5); }
+      .back-to-top-btn { top: var(--sp-5); right: calc(var(--sp-5) + 92px); display: none; }
+      .references-btn { bottom: var(--sp-5); right: var(--sp-5); }
+      .back-to-top-btn:hover, .contents-btn:hover, .references-btn:hover {
+        color: var(--clr-accent);
+        border-color: var(--clr-accent);
+        box-shadow: 0 10px 28px rgba(0, 82, 255, 0.18);
+        text-decoration: none;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        inset: 0;
+        background: rgba(12, 18, 32, 0.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        overflow: auto;
+      }
+      .modal-content {
+        background: var(--blog-surface);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--r-lg);
+        margin: 8% auto;
+        padding: var(--sp-8);
+        width: min(640px, 90%);
+        position: relative;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      }
+      .close-modal {
+        float: right;
+        font-size: 1.4rem;
+        line-height: 1;
+        color: var(--blog-text);
+        cursor: pointer;
+      }
+      .close-modal:hover { color: var(--clr-accent-light); }
+      .modal-content h2 {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--clr-accent-light);
+        margin: 0 0 var(--sp-4) 0;
+        border-bottom: 1px solid var(--clr-border-accent);
+        padding-bottom: var(--sp-2);
+      }
+      .modal-content table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      .modal-content td { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; vertical-align: top; }
+      .modal-content td:first-child {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--blog-muted);
+        white-space: nowrap;
+        padding-right: var(--sp-4);
+      }
+
+      .references-list {
+        font-size: 0.9rem;
+        line-height: 1.65;
+        padding-left: 1.25rem;
+      }
+      .references-list li { margin-bottom: var(--sp-3); }
+
+      @media (max-width: 768px) {
+        body { padding: var(--sp-8) var(--sp-4); }
+        header { padding-left: 0; }
+        h2.chapter-title, h3.chapter-title { margin-left: 0; }
+        .chapter-content { flex-direction: column; }
+        .graffiti {
+          width: 100%;
+          text-align: left;
+          padding-right: 0;
+          padding-bottom: var(--sp-2);
+          margin-bottom: var(--sp-3);
+          border-bottom: 1px dotted var(--clr-border-accent);
+        }
+        .graffiti:empty { display: none; }
+        .content { padding-left: 0; }
+        .back-to-top-btn { right: var(--sp-5); top: calc(var(--sp-5) + 44px); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="open-toc" class="contents-btn" type="button">Contents</button>
+    <a href="#" id="back-to-top" class="back-to-top-btn">Back to Top</a>
+
+    <!-- TOC Modal -->
+    <div id="toc-modal" class="modal" role="dialog" aria-modal="true" aria-label="Table of Contents">
+      <div class="modal-content">
+        <span id="close-toc" class="close-modal" aria-label="Close">&times;</span>
+        <h2>Contents</h2>
+        <table>
+          <tr><td>01</td><td><a href="#intro">Introduction</a></td></tr>
+          <tr><td>02</td><td><a href="#overview">Post-Training at a Glance</a></td></tr>
+          <tr><td>03</td><td><a href="#sft">Supervised Fine-Tuning (SFT)</a></td></tr>
+          <tr><td>04</td><td><a href="#dpo">Direct Preference Optimization (DPO)</a></td></tr>
+          <tr><td>05</td><td><a href="#grpo">Group Relative Policy Optimization (GRPO)</a></td></tr>
+          <tr><td>06</td><td><a href="#setup">Experimental Setup</a></td></tr>
+          <tr><td>07</td><td><a href="#exam">Learning Rates and Catastrophic Forgetting</a></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="container">
+      <header>
+        <h1 class="post-title">A Jack of All Trades to a Master of "Nang"</h1>
+        <div class="post-meta">
+          <div class="post-date">Zhean Ganituen, December 5, 2026</div>
+          <div class="post-tags">
+            Keywords: <u class="main-keyword">Machine Learning</u>,
+            <i>Post-Training, SFT, LoRA, DPO, GRPO, Filipino GEC, Sailor2-1B</i>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================== -->
+      <!-- CHAPTER 1: INTRODUCTION                                            -->
+      <!-- ================================================================== -->
+<section id="intro">
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p style="display: none">
+              A clear conceptual guide to LLM post-training (SFT, LoRA, DPO, GRPO, and CPT) grounded in Filipino grammatical error correction on Sailor2-1B.
+            </p>
+            <p>
+              Suppose you want somebody to proofread your essay. Who would you rather ask: Person A, who is knowledgeable about a lot of things (maybe not great at all of them), or Person B, who is a professional copyeditor who only knows how to copyedit?
+            </p>
+            <p>
+              Most likely, you will ask Person B. In real life, we trust accredited copyeditors because they went through extensive training (graduate studies, certification exams, and years of studying writing and grammar).
+            </p>
+            <p>
+              Large Language Models (LLMs) work in much the same way. Pretrained LLMs are decent at loads of tasks, but when you need them for one specific job and need accurate answers, they often make small mistakes. This is why they are called <strong>Foundation Models</strong>: they learn the foundation of most things (a jack of all trades, master of none, if you will).
+            </p>
+            <p>
+              What we can do, akin to a human training extensively in copyediting, is <strong>post-train</strong> an LLM for one specific task. The goal of post-training is to adapt a model (that already knows a lot of things) to focus on one job (and be great at it) without breaking the foundational skills it already has.
+            </p>
+            <p>
+              Here, we look into post-training Sailor2-1B, a 1B-parameter LLM trained primarily on Southeast Asian languages, for <strong>Filipino Grammatical Error Correction (GEC)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="chapter-title">The Task: Filipino Grammatical Error Correction</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              Before we train anything, what does a copyeditor actually do here? Given a Filipino sentence that might have a grammar or spelling slip, the model's job is to output the fixed sentence while leaving everything else untouched.
+            </p>
+            <p>
+              Here, we focus on four common Filipino error classes.
+            </p>
+            <ul>
+              <li>
+                <strong><em>ng/nang</em></strong> sounds identical in speech (both are pronounced /naŋ/), so writers mix them up constantly. Roughly, <em>ng</em> marks direct objects and possessives ("of" or "a"), while <em>nang</em> introduces adverbs, time clauses, and purpose (<em>Tumakbo ng mabilis</em> &rarr; <em>Tumakbo nang mabilis</em>, "ran quickly"). Telling them apart requires knowing the surrounding syntax.
+              </li>
+              <li>
+                <strong><em>din/rin</em></strong> (and <em>daw/raw</em>, meaning "also" / "reportedly") follows a sound-smoothing rule. After a consonant, you keep <em>d</em> (<em>malungkot din</em>); after a vowel or semivowel (<em>w</em>, <em>y</em>), <em>d</em> shifts to <em>r</em> (<em>Ako din</em> &rarr; <em>Ako rin</em>, "me too"), unless the previous syllable already ends in <em>-ra/-re/-ri/-ro/-ru</em>.
+              </li>
+              <li>
+                <strong>Hyphenation</strong> is required in Filipino when a consonant-final prefix (like <em>nag-</em>, <em>mag-</em>, or <em>pag-</em>) meets a vowel-initial root, or when a prefix attaches to an unassimilated foreign loanword (<em>nagaral</em> &rarr; <em>nag-aral</em>, "studied"; <em>pagulan</em> &rarr; <em>pag-ulan</em>, "rain"; <em>idownload</em> &rarr; <em>i-download</em>).
+              </li>
+              <li>
+                <strong>Spacing</strong> errors happen when two adjacent words are merged into one (<em>sabahay</em> &rarr; <em>sa bahay</em>, "at home") or a single word is split in half. Fixing these forces the model to undo subword tokenization boundaries.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2 class="chapter-title">Post-Training at a Glance</h2>
+        <div class="chapter-content">
+          <div class="graffiti">
+            For a broader taxonomy of LLM post-training spanning fine-tuning, alignment, and reasoning, see the survey by Tie et al. [TZS+25].
+          </div>
+          <div class="content">
+            <p>
+              So how do we turn our jack-of-all-trades into a copyeditor? Post-training splits into two separate choices. First, we pick an <strong>objective</strong> (what we're grading the model on). Second, we pick a <strong>parameterization</strong> (which weights inside the model are allowed to move).
+            </p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Continued Pretraining (CPT) uses raw unlabeled text because the training signal comes from predicting the next token in the sentence itself, rather than an external label.
+          </div>
+          <div class="content">
+            <p>
+              Each objective, however, asks for a different kind of training data.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Objective (What you optimize)</th>
+                  <th>Data Needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CPT (Continued Pretraining)</td>
+                  <td>Raw unlabeled text</td>
+                </tr>
+                <tr>
+                  <td>SFT (Supervised Fine-Tuning)</td>
+                  <td>Labeled <em>(input, target)</em> pairs</td>
+                </tr>
+                <tr>
+                  <td>DPO (Direct Preference Opt.)</td>
+                  <td><em>(prompt, chosen, rejected)</em> triples</td>
+                </tr>
+                <tr>
+                  <td>GRPO (Verifiable-Reward Reinforcement Learning)</td>
+                  <td>Prompts + deterministic grader \(R\)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              For parameterization, we decide how to update each linear layer \(W_0 \in \mathbb{R}^{d \times k}\) inside the model.
+            </p>
+            <ol>
+              <li>
+                <strong>Full fine-tuning</strong> updates every single number in \(W_0\) (all 988M parameters in Sailor2-1B). That gives the model full room to adapt, but keeping gradients and optimizer states for every weight eats up memory and makes it much easier to overwrite general knowledge from pretraining.
+              </li>
+              <li>
+                <strong>LoRA (Low-Rank Adaptation)</strong> leaves \(W_0\) frozen and learns a small side update made of two thin matrices, \(A \in \mathbb{R}^{r \times k}\) and \(B \in \mathbb{R}^{d \times r}\), where the rank \(r\) is much smaller than \(d\) and \(k\):
+                \[
+                  W = W_0 + \Delta W = W_0 + \frac{\alpha}{r}\, B A
+                \]
+                Instead of learning a huge \(d \times k\) grid directly, \(A\) compresses the \(k\)-dimensional input down into a tiny \(r\)-dimensional bottleneck, and \(B\) expands it back out to \(d\) dimensions (scaled by \(\frac{\alpha}{r}\)). That way, each layer only trains \(r(d + k)\) numbers instead of \(d \cdot k\). Because we initialize \(A\) randomly and \(B = 0\), \(\Delta W = 0\) at step 0, so training starts from the exact base model.
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Think of a student studying for an exam covering topics A, B, and C. If they study all three, then spend the night before the exam cramming only C, they'll ace C, but probably forget a chunk of A and B.
+          </div>
+          <div class="content">
+            <p>
+              Under any objective or parameterization, pushing the weights too hard causes <strong>catastrophic forgetting</strong>, where the model gets obsessed with our copyediting template and forgets how normal language works. We'll track that directly using held-out Wikipedia perplexity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sft">
+        <h2 class="chapter-title">Supervised Fine-Tuning (SFT)</h2>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Masking means hiding certain tokens from the loss calculation (in PyTorch, setting their target label to \(-100\)) so the model isn't graded on repeating the fixed prompt.
+          </div>
+          <div class="content">
+            <p>
+              Let's start with the most direct approach. Imagine handing a student a stack of essays with a teacher's red-ink corrections, and covering up the essay prompt at the top of each page so they only study how to write the fix. That is <strong>Supervised Fine-Tuning (SFT)</strong>.
+            </p>
+            <p>
+              Formally, let \(\pi_\theta\) denote our language model with weights \(\theta\), so \(\pi_\theta(y_t \mid x, y_{&lt;t})\) is the probability it assigns to the next target token \(y_t\) given the prompt \(x\) and earlier output tokens \(y_{&lt;t}\). We feed the model labeled <em>(prompt, target)</em> pairs and raise the probability of the target tokens \(y = (y_1, \dots, y_T)\), while <strong>masking</strong> the prompt tokens so the loss only grades the correction.
+            </p>
+            \[
+              \mathcal{L}_{\text{SFT}}(\theta) = -\frac{1}{T} \sum_{t=1}^{T} \log \pi_{\theta}\!\left(y_t \mid x, y_{&lt;t}\right)
+            \]
+          </div>
+        </div>
+
+      </section>
+
+<section id="dpo">
+        <h2 class="chapter-title">Direct Preference Optimization (DPO)</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              Imagine a student who only ever studies the answer key. They get good at recognizing what right answers look like, but they never get corrected on the specific habits they personally tend to slip into. To fix those habits, a teacher hands the student a fresh practice quiz, watches which mistakes the student actually makes on their own, and puts each mistake side by side with the right answer.
+            </p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            "On-policy" just means the wrong answers \(y_l\) are generated by the model we're training right now, rather than copied from static noisy inputs.
+          </div>
+          <div class="content">
+            <p>
+              That is the idea behind <strong>Direct Preference Optimization (DPO)</strong>. SFT pushes up the probability of the right answer \(y_w\), but it never directly penalizes the wrong answers \(y_l\) the model still likes to generate. So we give our SFT model a fresh set of sentences it didn't train on (held-out prompts) and let it generate a few attempts. Whenever it gets one wrong, we save that mistake as \(y_l\) and pair it with the gold correction \(y_w\) to form an <em>on-policy</em> triple \((x, y_w, y_l)\), then train with the preference loss.
+            </p>
+            \[
+              \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)}\!\left[
+                \log \sigma\!\left(
+                  \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)}
+                  - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}
+                \right)
+              \right]
+            \]
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            As \(\beta \to \infty\), the KL penalty dominates and the model refuses to move from SFT at all.
+          </div>
+          <div class="content">
+            <p>
+              Here, \(\pi_{\text{ref}}\) is the frozen SFT model we started from, and \(\beta\) controls the <strong>Kullback-Leibler (KL) divergence</strong> penalty, which measures how far the updated model \(\pi_\theta\) has drifted from \(\pi_{\text{ref}}\). A small \(\beta\) lets the weights wander; a large \(\beta\) keeps them close to SFT.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+<section id="grpo">
+        <h2 class="chapter-title">Group Relative Policy Optimization (GRPO)</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              Now imagine a track coach instead of a classroom teacher. The coach doesn't need a panel of judges to tell whether a runner did well; they have a stopwatch. They ask the runner to do eight sprints in a row, time every one, and tell the runner to repeat the form from the runs that beat their own average while dropping the slower ones.
+            </p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              <strong>Group Relative Policy Optimization (GRPO)</strong> turns that stopwatch idea into a live <strong>Reinforcement Learning (RL)</strong> teacher. For each prompt \(x\), the model generates a group of \(G\) candidate responses \(\{o_1, \dots, o_G\}\), our answer-key grader scores each one with \(r_i = R(x, o_i, t)\), and GRPO normalizes those scores inside the group to get each response's advantage \(A_i\).
+            </p>
+            \[
+              A_i = \frac{r_i - \operatorname{mean}(\{r_1, \dots, r_G\})}{\operatorname{std}(\{r_1, \dots, r_G\}) + \varepsilon}
+            \]
+            <p>
+              Responses that beat the group average get reinforced, while responses below the average get pushed down. Just like in DPO, we add a KL penalty \(\beta\, D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})\) so \(\pi_\theta\) doesn't drift too far from \(\pi_{\text{ref}}\).
+            </p>
+            <p>
+              Our GEC reward \(R(s, o, t)\) mirrors \(F_{0.5}\) directly while shutting down cheap reward hacks like empty replies, extra lines, or wild length changes.
+            </p>
+            \[
+              R(s, o, t) =
+              \begin{cases}
+                0, & \text{if } o \text{ is empty, multi-line, or } \frac{||o| - |s||}{|s|} &gt; 0.30, \\
+                1, & \text{if } o = t \text{ (exact match)}, \\
+                0.5 \cdot F_{0.5}(s, o, t), & \text{otherwise.}
+              \end{cases}
+            \]
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- CHAPTER 5: EXPERIMENTAL SETUP                                      -->
+      <!-- ================================================================== -->
+      <section id="setup">
+        <h2 class="chapter-title">Experimental Setup</h2>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Keeping 30% of every split clean teaches the model restraint so it does not learn to edit every sentence it sees.
+          </div>
+          <div class="content">
+            <p>
+              To test all three methods fairly, we build our dataset from clean Tagalog sentences in Tagalog NewsCrawl and Tagalog Wikipedia. We deduplicate everything first and split it into five strictly disjoint pools (50k SFT, 5k DPO, 5k GRPO, 2k validation, and 2k synthetic test) so no sentence ever leaks across stages. In every split, 70% of sentences are corrupted with a single synthetic error, and 30% stay untouched. Below is how we corrupt each sentence:
+            </p>
+            <ul>
+              <li><strong><em>ng/nang</em></strong> swaps one occurrence of <em>ng</em> to <em>nang</em> or vice versa (<em>nakita ng guro</em> &rarr; <em>nakita nang guro</em>).</li>
+              <li><strong><em>din/rin</em></strong> swaps one <em>din/rin</em> or <em>daw/raw</em> token to its opposite form (<em>ako rin</em> &rarr; <em>ako din</em>).</li>
+              <li><strong>Hyphenation</strong> drops the hyphen on a <code>nag-</code>, <code>mag-</code>, or <code>pag-</code> prefix before a vowel-initial root (<em>pag-ulan</em> &rarr; <em>pagulan</em>, never touching consonant-initial loanwords or <code>i-</code>).</li>
+              <li><strong>Spacing</strong> either merges two adjacent words (<em>sa bahay</em> &rarr; <em>sabahay</em>) or splits a word of at least six letters in two (<em>pamamaraan</em> &rarr; <em>pamama raan</em>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            We cap generation by token count rather than word count because BPE vocabularies are English-heavy, splitting Tagalog affixes (<em>nag-</em>, <em>pag-</em>, <em>-an</em>) into about two tokens per word.
+          </div>
+          <div class="content">
+            <p>
+              Every model sees the exact same prompt and uses greedy decoding, capped at the source token count plus 20 tokens.
+            </p>
+            <pre><code>Correct the Filipino sentence.
+Input: {source}
+Output:</code></pre>
+          </div>
+        </div>
+
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              How do we grade our copyeditor? Most words in a real sentence are already right, so unnecessary edits hurt far more than missed ones. That's why GEC uses word-level edit \(F_{0.5}\) instead of \(F_1\).
+            </p>
+            \[
+              F_{0.5} = \frac{1.25\, P \cdot R}{0.25\, P + R}
+            \]
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            We weight precision twice as much as recall because rewriting a word that was already right feels worse than missing a typo.
+          </div>
+          <div class="content">
+            <p>
+              Here \(F_{0.5}\) weights precision \(P\) twice as much as recall \(R\). Alongside \(F_{0.5}\), we also check two straightforward numbers.
+            </p>
+            <ul>
+              <li><strong>Exact Match (EM)</strong> tells us how often the output matches the target sentence word for word.</li>
+              <li><strong>False Alarm (FA)</strong> tells us how often the model changes a sentence that was already clean.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Adding Copy here (copying the input unchanged) lets us check whether a model actually fixes more sentences than it breaks, since doing nothing already gets 30% Exact Match. Few-shot prompting gives the base model five corrected example pairs inside the prompt without updating any weights.
+          </div>
+          <div class="content">
+            <p>
+              Before training anything, let's see how three simple baselines do on our 2,000-sentence synthetic test set, namely Copy (which returns the input unchanged), Rules (hand-written regex rules), and Few-shot (base Sailor2-1B with five example pairs in the prompt).
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Baseline (synthetic data)</th>
+                  <th class="num">\(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Exact Match</th>
+                  <th class="num">Precision</th>
+                  <th class="num">Recall</th>
+                  <th class="num">False Alarm</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Copy</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.3000</td>
+                  <td class="num">1.0000</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr>
+                  <td>Rules</td>
+                  <td class="num">0.6825 (0.658-0.708)</td>
+                  <td class="num">0.5840</td>
+                  <td class="num">0.7634</td>
+                  <td class="num">0.4793</td>
+                  <td class="num">0.0883</td>
+                </tr>
+                <tr>
+                  <td>Few-shot</td>
+                  <td class="num">0.1812 (0.158-0.206)</td>
+                  <td class="num">0.2980</td>
+                  <td class="num">0.2037</td>
+                  <td class="num">0.1257</td>
+                  <td class="num">0.2317</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Five-shot prompting scores poorly and over-edits clean sentences, leaving its exact match worse than doing nothing. Simple regex rules do much better overall, especially on <em>din/rin</em> and spacing, but they fail on <em>ng/nang</em> because choosing between <em>ng</em> and <em>nang</em> depends on sentence meaning.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- CHAPTER 6: RESULTS AND ANALYSIS                                    -->
+      <!-- ================================================================== -->
+      <section id="exam">
+        <h2 class="chapter-title">Learning Rates and Catastrophic Forgetting</h2>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              So what happens when we actually train? First, let's look at validation results across three LoRA learning rates and three full fine-tuning learning rates.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>SFT Run (validation)</th>
+                  <th class="num">Val \(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Val EM</th>
+                  <th class="num">Val FA</th>
+                  <th class="num">Best Val Loss</th>
+                  <th class="num">TL PPL</th>
+                  <th class="num">EN PPL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LoRA SFT (\(\eta = 10^{-4}\))</td>
+                  <td class="num">0.9080 (0.895-0.920)</td>
+                  <td class="num">0.8820</td>
+                  <td class="num">0.0867</td>
+                  <td class="num">0.00988</td>
+                  <td class="num">9.46</td>
+                  <td class="num">17.60</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT (\(\eta = 2 \times 10^{-4}\))</td>
+                  <td class="num">0.9101 (0.897-0.923)</td>
+                  <td class="num">0.8875</td>
+                  <td class="num">0.0900</td>
+                  <td class="num">0.00972</td>
+                  <td class="num">11.08</td>
+                  <td class="num">19.00</td>
+                </tr>
+                <tr>
+                  <td>LoRA SFT (\(\eta = 5 \times 10^{-4}\))</td>
+                  <td class="num">0.9014 (0.887-0.915)</td>
+                  <td class="num">0.8720</td>
+                  <td class="num">0.0900</td>
+                  <td class="num">0.01140</td>
+                  <td class="num">55.95</td>
+                  <td class="num">42.39</td>
+                </tr>
+                <tr>
+                  <td>Full SFT (\(\eta = 10^{-5}\))</td>
+                  <td class="num">0.9046 (0.892-0.917)</td>
+                  <td class="num">0.8765</td>
+                  <td class="num">0.0867</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td>Full SFT (\(\eta = 2 \times 10^{-5}\))</td>
+                  <td class="num">0.9005 (0.887-0.913)</td>
+                  <td class="num">0.8770</td>
+                  <td class="num">0.0883</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td>Full SFT (\(\eta = 5 \times 10^{-5}\))</td>
+                  <td class="num">0.8737 (0.859-0.889)</td>
+                  <td class="num">0.8410</td>
+                  <td class="num">0.1050</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              That's a textbook forgetting curve. At \(\eta = 5 \times 10^{-4}\), GEC \(F_{0.5}\) barely budges, yet general language quality falls off a cliff, as both Tagalog and English Wikipedia perplexity spike way above the base model. Meanwhile, \(\eta = 2 \times 10^{-4}\) gives us the best validation \(F_{0.5}\), best exact match, and lowest validation loss while keeping general perplexity in check, so we lock in that LoRA checkpoint as our SFT parent.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="chapter-title">On-Policy Pairs and the Precision-Recall Trade-off</h3>
+        <div class="chapter-content">
+          <div class="graffiti">
+            We sample rejected outputs from SFT rather than reusing the noisy input so that DPO fixes the model's real mistakes instead of synthetic ones it already solved.
+          </div>
+          <div class="content">
+            <p>
+              To build our on-policy DPO pairs, we let that LoRA SFT checkpoint take 4 stochastic tries (sampling at temperature \(T = 0.8\)) on each of our 5,000 held-out DPO prompts. On 3,891 prompts (77.82%), all four tries matched the gold target, so they were skipped. Only the 1,109 prompts where SFT got at least one try wrong formed a preference pair, split across spacing (309), <em>din/rin</em> (273), no-error (256), <em>ng/nang</em> (175), and hyphenation (96). We trained DPO for 1 epoch at \(\beta \in \{0.05, 0.10, 0.30\}\).
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>DPO Run (validation)</th>
+                  <th class="num">\(\beta\)</th>
+                  <th class="num">Val \(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Val EM</th>
+                  <th class="num">Val P</th>
+                  <th class="num">Val R</th>
+                  <th class="num">Val FA</th>
+                  <th class="num">TL PPL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LoRA SFT <em>(parent)</em></td>
+                  <td class="num">-</td>
+                  <td class="num">0.9101 (0.897-0.923)</td>
+                  <td class="num">0.8875</td>
+                  <td class="num">0.9135</td>
+                  <td class="num">0.8971</td>
+                  <td class="num">0.0900</td>
+                  <td class="num">11.08</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.05</td>
+                  <td class="num">0.8697 (0.854-0.884)</td>
+                  <td class="num">0.8590</td>
+                  <td class="num">0.8628</td>
+                  <td class="num">0.8986</td>
+                  <td class="num">0.1400</td>
+                  <td class="num">10.86</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.10</td>
+                  <td class="num">0.8780 (0.863-0.892)</td>
+                  <td class="num">0.8665</td>
+                  <td class="num">0.8718</td>
+                  <td class="num">0.9036</td>
+                  <td class="num">0.1317</td>
+                  <td class="num">10.86</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>DPO</td>
+                  <td class="num">0.30</td>
+                  <td class="num">0.8877 (0.873-0.901)</td>
+                  <td class="num">0.8745</td>
+                  <td class="num">0.8844</td>
+                  <td class="num">0.9014</td>
+                  <td class="num">0.1100</td>
+                  <td class="num">10.85</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Notice what happened. Even at its best setting (\(\beta = 0.30\)), DPO didn't beat LoRA SFT. Because 77% of our 1,109 preference pairs came from corrupted sentences where SFT missed an edit, DPO learned to edit more aggressively. Recall nudged up, but false alarms jumped along with it. Since \(F_{0.5}\) punishes false alarms twice as hard as missed edits, higher \(\beta\) consistently scored better (while also pulling general perplexity down slightly). We keep \(\beta = 0.30\) as our DPO model.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="chapter-title">Verifiable-Reward RL on Filipino GEC</h3>
+        <div class="chapter-content">
+          <div class="graffiti">
+            When all \(G\) rollouts get the same reward, the group standard deviation is zero, so that prompt produces no gradient.
+          </div>
+          <div class="content">
+            <p>
+              We also ran GRPO from the same LoRA SFT checkpoint for 300 steps on 5,000 held-out prompts with group size \(G = 8\), \(\beta = 0.04\), and \(\eta = 10^{-5}\). Mean reward climbed to 0.8547 while KL divergence stayed tightly anchored at 0.00047.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>GRPO Run (validation)</th>
+                  <th class="num">\(\beta\)</th>
+                  <th class="num">Val \(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Val EM</th>
+                  <th class="num">Val P</th>
+                  <th class="num">Val R</th>
+                  <th class="num">Val FA</th>
+                  <th class="num">TL PPL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LoRA SFT <em>(parent)</em></td>
+                  <td class="num">-</td>
+                  <td class="num">0.9101 (0.897-0.923)</td>
+                  <td class="num">0.8875</td>
+                  <td class="num">0.9135</td>
+                  <td class="num">0.8971</td>
+                  <td class="num">0.0900</td>
+                  <td class="num">11.08</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>GRPO</td>
+                  <td class="num">0.04</td>
+                  <td class="num">0.9083 (0.896-0.920)</td>
+                  <td class="num">0.8855</td>
+                  <td class="num">0.9119</td>
+                  <td class="num">0.8943</td>
+                  <td class="num">0.0867</td>
+                  <td class="num">11.18</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Unlike DPO, GRPO stayed right on par with SFT and avoided over-editing (with barely any perplexity drift) for two simple reasons.
+            </p>
+            <ol>
+              <li>
+                GRPO trained on the full balanced prompt set (including 30% clean sentences) with an explicit \(F_{0.5}\) reward, so false alarms got punished right away inside the group.
+              </li>
+              <li>
+                Because SFT already gets around 89% of sentences right, all 8 rollouts in most groups score \(r_i = 1.0\). When all 8 scores match, the group advantage is \(A_i = 0\) and the gradient is zero, so only the hardest 15–20% of prompts actually move the weights.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="chapter-title">Final Test Comparison</h3>
+        <div class="chapter-content">
+          <div class="graffiti">
+            Each test split is scored only once per final model, after all hyperparameters are locked on validation.
+          </div>
+          <div class="content">
+            <p>
+              With all hyperparameters locked on validation, let's put every final model side by side on our synthetic test set (\(n = 2{,}000\)).
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">\(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Exact Match</th>
+                  <th class="num">Precision</th>
+                  <th class="num">Recall</th>
+                  <th class="num">False Alarm</th>
+                  <th class="num">TL PPL</th>
+                  <th class="num">EN PPL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Copy</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.3000</td>
+                  <td class="num">1.0000</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td>Rules</td>
+                  <td class="num">0.6825 (0.658-0.708)</td>
+                  <td class="num">0.5840</td>
+                  <td class="num">0.7634</td>
+                  <td class="num">0.4793</td>
+                  <td class="num">0.0883</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td>Few-shot</td>
+                  <td class="num">0.1812 (0.158-0.206)</td>
+                  <td class="num">0.2980</td>
+                  <td class="num">0.2037</td>
+                  <td class="num">0.1257</td>
+                  <td class="num">0.2317</td>
+                  <td class="num">7.76</td>
+                  <td class="num">15.88</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT</td>
+                  <td class="num">0.9203 (0.909-0.932)</td>
+                  <td class="num">0.8915</td>
+                  <td class="num">0.9284</td>
+                  <td class="num">0.8893</td>
+                  <td class="num">0.0650</td>
+                  <td class="num">11.08</td>
+                  <td class="num">19.00</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.9013 (0.888-0.915)</td>
+                  <td class="num">0.8835</td>
+                  <td class="num">0.9023</td>
+                  <td class="num">0.8971</td>
+                  <td class="num">0.0733</td>
+                  <td class="num">10.85</td>
+                  <td class="num">18.79</td>
+                </tr>
+                <tr>
+                  <td>GRPO</td>
+                  <td class="num">0.9167 (0.904-0.929)</td>
+                  <td class="num">0.8905</td>
+                  <td class="num">0.9242</td>
+                  <td class="num">0.8879</td>
+                  <td class="num">0.0700</td>
+                  <td class="num">11.18</td>
+                  <td class="num">19.08</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              If we break those synthetic test numbers down by error type, we can see exactly where the remaining mistakes sit.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num"><em>ng/nang</em> \(F_{0.5}\)</th>
+                  <th class="num"><em>din/rin</em> \(F_{0.5}\)</th>
+                  <th class="num">Hyphen \(F_{0.5}\)</th>
+                  <th class="num">Spacing \(F_{0.5}\)</th>
+                  <th class="num">Clean FA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rules</td>
+                  <td class="num">0.1923</td>
+                  <td class="num">0.8545</td>
+                  <td class="num">0.6822</td>
+                  <td class="num">0.8100</td>
+                  <td class="num">0.0883</td>
+                </tr>
+                <tr>
+                  <td>Few-shot</td>
+                  <td class="num">0.1340</td>
+                  <td class="num">0.0243</td>
+                  <td class="num">0.1972</td>
+                  <td class="num">0.3854</td>
+                  <td class="num">0.2317</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT</td>
+                  <td class="num">0.9537</td>
+                  <td class="num">0.9536</td>
+                  <td class="num">0.9727</td>
+                  <td class="num">0.8846</td>
+                  <td class="num">0.0650</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.9371</td>
+                  <td class="num">0.9387</td>
+                  <td class="num">0.9574</td>
+                  <td class="num">0.8646</td>
+                  <td class="num">0.0733</td>
+                </tr>
+                <tr>
+                  <td>GRPO</td>
+                  <td class="num">0.9560</td>
+                  <td class="num">0.9497</td>
+                  <td class="num">0.9749</td>
+                  <td class="num">0.8801</td>
+                  <td class="num">0.0700</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h3 class="chapter-title">What If We Give the Rule Baseline Gold POS Tags?</h3>
+        <div class="chapter-content">
+          <div class="graffiti">
+            We never use the gold tag of <em>ng/nang</em> itself (that would leak the answer). The rule sees only the surrounding words' tags.
+          </div>
+          <div class="content">
+            <p>
+              Earlier, we saw that our rule baseline struggles mainly on <em>ng/nang</em> because simple regexes can't tell whether the next word is a noun, a verb, or an adverb. That raises a fair question. If we hand the rule checker human-annotated POS tags, does it catch up? To test that without leaking the answer, we pulled the 386 sentences in our synthetic test set from Universal Dependencies Tagalog NewsCrawl and let the rule look at only the next word's gold UPOS tag.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>System (UD subset, \(n = 386\))</th>
+                  <th class="num">Overall \(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Exact Match</th>
+                  <th class="num">False Alarm</th>
+                  <th class="num"><em>ng/nang</em> \(F_{0.5}\)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rules (no POS)</td>
+                  <td class="num">0.6159 (0.555-0.673)</td>
+                  <td class="num">0.5311</td>
+                  <td class="num">0.0508</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr>
+                  <td>Rules + gold UD POS</td>
+                  <td class="num">0.7736 (0.730-0.819)</td>
+                  <td class="num">0.7228</td>
+                  <td class="num">0.0932</td>
+                  <td class="num">0.7957</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT</td>
+                  <td class="num">0.9299 (0.904-0.956)</td>
+                  <td class="num">0.9145</td>
+                  <td class="num">0.0424</td>
+                  <td class="num">0.9618</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.9074 (0.874-0.937)</td>
+                  <td class="num">0.9067</td>
+                  <td class="num">0.0424</td>
+                  <td class="num">0.9558</td>
+                </tr>
+                <tr>
+                  <td>GRPO</td>
+                  <td class="num">0.9202 (0.890-0.949)</td>
+                  <td class="num">0.9067</td>
+                  <td class="num">0.0424</td>
+                  <td class="num">0.9662</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Adding gold surrounding POS tags gives the rule baseline a huge boost, especially on <em>ng/nang</em>, confirming that missing syntax was its main bottleneck. Even with human-annotated POS tags (an upper bound on any real tagger), though, LoRA SFT still wins comfortably at less than half the false-alarm rate.
+            </p>
+          </div>
+        </div>
+        <h3 class="chapter-title">Beyond Synthetic Errors: Human-Verified Unseen Text</h3>
+        <div class="chapter-content">
+          <div class="graffiti"></div>
+          <div class="content">
+            <p>
+              Synthetic benchmarks only test errors that look like our training corruptions. To see how our models handle real, naturally written Tagalog, we evaluated them on 264 human-verified unseen sentences.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>System (<code>human_test</code>, \(n = 264\))</th>
+                  <th class="num">\(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Exact Match</th>
+                  <th class="num">False Alarm</th>
+                  <th class="num"><em>ng/nang</em></th>
+                  <th class="num">Hyphen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Few-shot</td>
+                  <td class="num">0.0499 (0.012-0.102)</td>
+                  <td class="num">0.6818</td>
+                  <td class="num">0.2212</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.1538</td>
+                </tr>
+                <tr>
+                  <td>Rules</td>
+                  <td class="num">0.1295 (0.033-0.245)</td>
+                  <td class="num">0.7841</td>
+                  <td class="num">0.1062</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr>
+                  <td>Rules + UD POS</td>
+                  <td class="num">0.1502 (0.055-0.273)</td>
+                  <td class="num">0.7727</td>
+                  <td class="num">0.1283</td>
+                  <td class="num">0.8333</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr>
+                  <td>Rules + UD POS + Word-Level LID</td>
+                  <td class="num">0.2008 (0.100-0.326)</td>
+                  <td class="num">0.7803</td>
+                  <td class="num">0.1327</td>
+                  <td class="num">0.8333</td>
+                  <td class="num">0.3061</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT</td>
+                  <td class="num">0.5128 (0.321-0.688)</td>
+                  <td class="num">0.8788</td>
+                  <td class="num">0.0221</td>
+                  <td class="num">0.6250</td>
+                  <td class="num">0.4878</td>
+                </tr>
+                <tr>
+                  <td>DPO</td>
+                  <td class="num">0.4575 (0.290-0.620)</td>
+                  <td class="num">0.8636</td>
+                  <td class="num">0.0487</td>
+                  <td class="num">0.9375</td>
+                  <td class="num">0.4444</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>GRPO</td>
+                  <td class="num">0.5128 (0.321-0.688)</td>
+                  <td class="num">0.8788</td>
+                  <td class="num">0.0221</td>
+                  <td class="num">0.6250</td>
+                  <td class="num">0.4878</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              On real unseen text, LoRA SFT and GRPO tie at the top with minimal false alarms, beating plain rules, the POS + Word-Level LID rule pipeline, and 5-shot prompting by a wide margin. DPO shows the exact same precision-recall trade-off we saw on synthetic data, where it catches more <em>ng/nang</em> errors, but at the price of more than doubling the false-alarm rate.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>System (<code>ood_loanword_hyphen</code>, \(n = 20\))</th>
+                  <th class="num">\(F_{0.5}\) (95% CI)</th>
+                  <th class="num">Precision</th>
+                  <th class="num">Recall</th>
+                  <th class="num">Exact Match</th>
+                  <th class="num">False Alarm</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rules / Rules + UD POS</td>
+                  <td class="num">0.0000 (0.000-0.000)</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.0000</td>
+                  <td class="num">0.3000</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr>
+                  <td>Few-shot</td>
+                  <td class="num">0.1852 (0.000-0.446)</td>
+                  <td class="num">0.2000</td>
+                  <td class="num">0.1429</td>
+                  <td class="num">0.3000</td>
+                  <td class="num">0.3333</td>
+                </tr>
+                <tr>
+                  <td>Rules + UD POS + Word-Level LID</td>
+                  <td class="num">0.3947 (0.000-0.735)</td>
+                  <td class="num">0.5000</td>
+                  <td class="num">0.2143</td>
+                  <td class="num">0.4500</td>
+                  <td class="num">0.0000</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>LoRA SFT / DPO / GRPO</td>
+                  <td class="num">0.6667 (0.278-0.833)</td>
+                  <td class="num">1.0000</td>
+                  <td class="num">0.2857</td>
+                  <td class="num">0.5000</td>
+                  <td class="num">0.0000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              That loanword probe also shows a sharp generalization boundary. Even though our training corruptor only dropped hyphens on <code>nag-/mag-/pag-</code> before vowel-initial roots, SFT, DPO, and GRPO all fixed 4 of 6 unseen consonant-initial English loanwords under those same prefixes (such as <em>pagstream</em> &rarr; <em>pag-stream</em> and <em>nagcrash</em> &rarr; <em>nag-crash</em>) with 100% precision, while missing all 8 under the unseen prefix <code>i-</code> (<em>iscout</em>, <em>irecord</em>). Post-training generalized across root languages under seen prefixes, but not to a new prefix.
+            </p>
+          </div>
+        </div>
+        <div class="chapter-content">
+          <div class="graffiti">
+            When SFT already solves 89% of sentences, preference and RL methods have very little room left to improve on synthetic data.
+          </div>
+          <div class="content">
+            <p>
+              Stepping back, three practical lessons stand out.
+            </p>
+            <ol>
+              <li>
+                SFT does almost all the heavy lifting over 5-shot prompting and regex rules, especially on context-heavy <em>ng/nang</em> errors.
+              </li>
+              <li>
+                Spacing is the toughest error class (\(0.885\) \(F_{0.5}\) on synthetic test), because splitting merged words like <em>sabahay</em> &rarr; <em>sa bahay</em> fights how a subword tokenizer groups characters.
+              </li>
+              <li>
+                DPO and GRPO don't have much room to improve a near-ceiling SFT model on synthetic data, where DPO tends to over-edit and GRPO stays tied with SFT. RL shines more when SFT still leaves a real gap on harder, human-written text.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <a href="#" id="references-btn" class="references-btn">Notes and Refs</a>
+    <div id="references-modal" class="modal" role="dialog" aria-modal="true" aria-label="References">
+      <div class="modal-content">
+        <span id="close-refs" class="close-modal" aria-label="Close">&times;</span>
+        <h2>References</h2>
+        <div id="references-content">
+          <table>
+            <tr>
+              <td style="vertical-align: top">[BFB17]</td>
+              <td>
+                Christopher Bryant, Mariano Felice, and Ted Briscoe. <a href="https://aclanthology.org/P17-1074/" target="_blank">Automatic annotation and evaluation of error types for grammatical error correction</a>. In <i>Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (ACL)</i>, 2017.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[DLY+24]</td>
+              <td>
+                Longxu Dou, Qian Liu, Fan Zhou, Changyu Chen, Zili Wang, Ziqi Jin, Zichen Liu, Tongyao Zhu, Cunxiao Du, Penghui Yang, Haonan Wang, Jiaheng Liu, Yongchi Zhao, Xiachong Feng, Xin Mao, Man Tsung Yeung, Kunat Pipatanakul, Fajri Koto, Min Si Thu, Hynek Kydl&iacute;&#269;ek, Zeyi Liu, Qiguang Chen, Karthik Pramanick, Wanqi Sheng, Risako Ando, Shumpei Miyawaki, Yichen Wu, Enze Shi, Takashi Wada, Xiaorong Wang, Yidan Sun, Tao Gui, Xuanjing Huang, Siva Reddy, and Min Lin. <a href="https://arxiv.org/abs/2502.12982" target="_blank">Sailor2: Sailing in South-East Asia with inclusive multilingual LLMs</a>. <i>Sea AI Lab</i>, 2024.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[HSW+22]</td>
+              <td>
+                Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. <a href="https://arxiv.org/abs/2106.09685" target="_blank">LoRA: Low-rank adaptation of large language models</a>. In <i>International Conference on Learning Representations (ICLR)</i>, 2022.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[LYGQ25]</td>
+              <td>
+                Jiehao Liang, Haihui Yang, Shiping Gao, and Xiaojun Quan. <a href="https://aclanthology.org/2025.coling-main.229/" target="_blank">Edit-wise preference optimization for grammatical error correction</a>. In <i>Proceedings of the 31st International Conference on Computational Linguistics (COLING)</i>, 2025.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[RSM+23]</td>
+              <td>
+                Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, and Chelsea Finn. <a href="https://arxiv.org/abs/2305.18290" target="_blank">Direct preference optimization: Your language model is secretly a reward model</a>. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2023.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[SWZ+24]</td>
+              <td>
+                Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. <a href="https://arxiv.org/abs/2402.03300" target="_blank">DeepSeekMath: Pushing the limits of mathematical reasoning in open language models</a>. <i>arXiv:2402.03300</i>, 2024.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[TZS+25]</td>
+              <td>
+                Guiyao Tie, Zeli Zhao, Dingjie Song, Fuyang Wei, Rong Zhou, Yurou Dai, Wen Yin, Zhe Yang, Jiangyue Yan, Yao Su, Zihan Dai, Yifeng Xie, Yihan Cao, Lichao Sun, Pan Zhou, Lifang He, Hechang Chen, Yu Zhang, Qingsong Wen, Tianming Liu, Neil Zhenqiang Gong, Jiliang Tang, Caiming Xiong, Heng Ji, Philip S. Yu, and Jianfeng Gao. <a href="https://arxiv.org/abs/2503.06072" target="_blank">A survey on post-training of large language models</a>. <i>arXiv:2503.06072</i>, 2025.
+              </td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top">[UDTL]</td>
+              <td>
+                Angelina Aquino and Franz de Leon. <a href="https://huggingface.co/datasets/filbench/UD_Tagalog-NewsCrawl" target="_blank">UD Tagalog-NewsCrawl (FilBench)</a>. Universal Dependencies Tagalog treebank from Leipzig NewsCrawl.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+    <script>
+      const backToTopBtn = document.getElementById("back-to-top");
+      window.addEventListener("scroll", () => {
+        backToTopBtn.style.display = window.scrollY > 300 ? "inline-block" : "none";
+      });
+      backToTopBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const tocModal = document.getElementById("toc-modal");
+      document.getElementById("open-toc").addEventListener("click", () => {
+        tocModal.style.display = "block";
+      });
+      document.getElementById("close-toc").addEventListener("click", () => {
+        tocModal.style.display = "none";
+      });
+      tocModal.addEventListener("click", (e) => {
+        if (e.target === tocModal || e.target.tagName === "A") {
+          tocModal.style.display = "none";
+        }
+      });
+
+      const refsModal = document.getElementById("references-modal");
+      document.getElementById("references-btn").addEventListener("click", (e) => {
+        e.preventDefault();
+        refsModal.style.display = "block";
+      });
+      document.getElementById("close-refs").addEventListener("click", () => {
+        refsModal.style.display = "none";
+      });
+      refsModal.addEventListener("click", (e) => {
+        if (e.target === refsModal) {
+          refsModal.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
