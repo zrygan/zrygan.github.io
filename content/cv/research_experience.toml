@@ -7,7 +7,7 @@ tags = ['Post-Training', 'LoRA', 'DPO', 'GRPO', 'Filipino GEC']
 text = '''
 **LLM Post-Training for Filipino Grammatical Error Correction**
 
-Independent project
+Independent project · [Code](https://github.com/zrygan/sailor2-fil-gec) · [Write-up](https://zrygan.github.io/pages/blog/zrygan_0005.html)
 
 - Fine-tuned [Sailor2-1B](https://huggingface.co/sail/Sailor2-1B) on 50,000 Tagalog sentences with LoRA SFT, reaching 0.9203 F<sub>0.5</sub> (6.50% false alarms) on a 2,000-sentence synthetic test set and outperforming 5-shot prompting (0.1812) and rule baselines modeled on my earlier [LanguageTool rules](https://github.com/zrygan/LanguageTool-Case-Study) (0.6825; 0.7736 with gold POS on UD Tagalog).
 - Benchmarked on-policy DPO and verifiable-reward GRPO, achieving 0.9013 and 0.9167 F<sub>0.5</sub> on the synthetic test set.
@@ -20,26 +20,24 @@ tags = ['LLM-as-Annotator', 'Tabular ML', 'Imbalanced Learning', 'Explainable ML
 text = '''
 **Confusable Drug Detection in Filipino**
 
-Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco · [Code](https://github.com/Mango-Cats/) · Publications: [1], [2], [4], [8]
 
 - Designed and validated [walter](https://github.com/Mango-Cats/walter), an LLM-as-annotator that labels confusable drug names using a pharmacist-persona prompt and passed the alternative annotator test against two pharmacists and a lay annotator (Cohen's κ = 0.83–0.85 with the pharmacists).
 - Benchmarked logistic regression, gradient boosting (LightGBM, XGBoost, CatBoost) and tabular foundation models (Mitra, TabICL) for confusable pair detection under class imbalance.
 - Compared glass-box models (Explainable Boosting Machines and a monotone additive model) against black-box ones: the monotone model reached 0.578 AUPRC vs. 0.585 for CatBoost (not significant, *p* = 0.62).
 - Wrote [pho](https://github.com/Mango-Cats/pho), a Rust library of string and phonetic similarity algorithms with a weighted ensemble whose weights are learned by a genetic algorithm.
-
-Publications: [1], [2], [4], [8]
 '''
 
 [[entry]]
-date = 'Feb 2026–May 2026'
-tags = ['Reducible Loss', 'Data Selection', 'G2P']
+date = 'Feb 2026–Dec 2026'
+tags = ['Reducible Loss', 'Data Selection', 'G2P', 'ByT5']
 text = '''
 **Reducible-Loss Data Selection for Filipino Grapheme-to-Phoneme Models**
 
-Independent project
+Independent project · [Code](https://github.com/zrygan/tgl-g2p-rhl) · Model ([HF](https://huggingface.co/zrygan/tgl-g2p-byt5), DOI [10.57967/hf/12230](https://doi.org/10.57967/hf/12230)) · Write-up: [Part 1](https://zrygan.github.io/pages/blog/zrygan_0003.html), [Part 2](https://zrygan.github.io/pages/blog/zrygan_0004.html)
 
-- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion on 22,205 WikiPron words, reaching 1.04% multi-reference phoneme error rate on 1,824 test words (mean of three seeds), against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger).
-- Tested reducible-loss data selection (via cross-fitted holdout models) in a two-stage fine-tuning setup: training on the top 20% of rows matched an equal-step all-data control (1.05% vs. 1.04% PER; 95% CI −0.09 to +0.11), as 89–93% of top-reducible-loss rows were multi-pronunciation spellings (vs. 13% of the training set).
+- Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion on 22,205 WikiPron words, reaching 1.20% multi-reference phoneme error rate on 3,446 test words (1.12% on the original 1,824-word subset, mean of three seeds), against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger).
+- Tested reducible-loss data selection (via cross-fitted holdout models) in a continued fine-tuning setup: training on the top 20% of rows matched an equal-step all-data control (1.13% vs. 1.12% on 3,446 test words; 1.05% vs. 1.04% on the 1,824-word subset, 95% CI −0.09 to +0.11), as 89–93% of top-reducible-loss rows were multi-pronunciation spellings (vs. 13% of the training set).
 - Implemented multi-reference evaluation for spellings with several Wiktionary pronunciations, and found that about two-thirds of the fine-tuned model's remaining word errors differ only in the glottal stop.
 '''
 
@@ -49,13 +47,11 @@ tags = ['Orthographic Nativization', 'Rule-Based NLP', 'G2P', 'Phonology']
 text = '''
 **Orthographic Nativization for Filipino**
 
-Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco · [Code](https://github.com/Mango-Cats/tagabaybay) · Publications: [3]
 
-- Led the development of [TagaBaybay](https://github.com/Mango-Cats/tagabaybay), a rule-based rewrite cascade that respells English loanwords in Filipino orthography, written in Rust and requiring no parallel training data.
+- Led the development of a rule-based rewrite cascade that respells English loanwords in Filipino orthography, written in Rust and requiring no parallel training data.
 - Combined grapheme-to-phoneme conversion, letter–sound alignment and context-sensitive sound rules, with a spelling-based fallback for out-of-dictionary words such as drug and brand names.
 - Achieved a 3.34% character error rate on a new gold standard of 2,319 English–Filipino loanword pairs, outperforming a regular-expression baseline, an orthographic-only ablation and zero-shot LLM prompting.
-
-Publications: [3]
 '''
 
 [[entry]]
@@ -64,12 +60,10 @@ tags = ['Formal Grammars', 'Attribute Grammars', 'Rule-Based NLP', 'Error Checki
 text = '''
 **Error Checking for Tagalog and Bikol**
 
-Adviser: Nathaniel Oco
+Adviser: Nathaniel Oco · [Code](https://github.com/zrygan/LanguageTool-Case-Study) · Publications: [7]
 
-- Led a case study on [error checking for Tagalog and Bikol](https://github.com/zrygan/LanguageTool-Case-Study) with LanguageTool.
+- Led a case study on error checking for Tagalog and Bikol with LanguageTool.
 - Formalized Filipino and Bikol grammar errors, such as Bikol u–o distribution, using regular expressions and context-free, attribute and context-sensitive grammars.
 - Implemented LanguageTool grammar rules, a tagset and a dictionary, plus Java rules for constructions that regular expressions cannot capture.
 - Packaged the checker as a [LibreOffice and OpenOffice extension](https://github.com/zrygan/LanguageTool-Case-Study/releases/tag/v1.0).
-
-Publications: [7]
 '''
