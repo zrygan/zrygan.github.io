@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .map(
         (post) => `
     <div class="blog-entry">
-  <h3 class="blog-title"><a href="${post.url}">${post.title}</a></h3>
+  <h3 class="blog-title"><a href="${post.url}" target="_blank" rel="noopener noreferrer">${post.title}</a></h3>
   <details class="blog-excerpt">
     <summary>What's this about?</summary>
     <p>${post.excerpt}</p>
