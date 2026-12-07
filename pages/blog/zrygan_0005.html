@@ -817,7 +817,7 @@ Output:</code></pre>
           </div>
           <div class="content">
             <p>
-              To build our on-policy DPO pairs, we let that LoRA SFT checkpoint take 4 stochastic tries (sampling at temperature \(T = 0.8\)) on each of our 5,000 held-out DPO prompts. On 3,891 prompts (77.82%), all four tries matched the gold target, so they were skipped. Only the 1,109 prompts where SFT got at least one try wrong formed a preference pair, split across spacing (309), <em>din/rin</em> (273), no-error (256), <em>ng/nang</em> (175), and hyphenation (96). We trained DPO for 1 epoch at \(\beta \in \{0.05, 0.10, 0.30\}\).
+              To build our on-policy DPO pairs, we let that LoRA SFT checkpoint take 4 stochastic tries (sampling at temperature \(T = 0.8\); see note [Temperature]) on each of our 5,000 held-out DPO prompts. On 3,891 prompts (77.82%), all four tries matched the gold target, so they were skipped. Only the 1,109 prompts where SFT got at least one try wrong formed a preference pair, split across spacing (309), <em>din/rin</em> (273), no-error (256), <em>ng/nang</em> (175), and hyphenation (96). We trained DPO for 1 epoch at \(\beta \in \{0.05, 0.10, 0.30\}\).
             </p>
             <table>
               <thead>
@@ -1306,6 +1306,72 @@ Output:</code></pre>
     <div id="references-modal" class="modal" role="dialog" aria-modal="true" aria-label="References">
       <div class="modal-content">
         <span id="close-refs" class="close-modal" aria-label="Close">&times;</span>
+        <h2>Notes</h2>
+        <table style="vertical-align: top">
+          <tr>
+            <td style="vertical-align: top">[Temperature]</td>
+            <td>
+              At each generation step, an LLM produces raw scores (logits) \(z_i\) over its vocabulary and turns them into probabilities with softmax. Instead of always picking the top token (greedy decoding, \(T = 0\)), sampling rolls a weighted die over those probabilities. <strong>Temperature</strong> \(T &gt; 0\) rescales the logits before softmax:
+              \[
+                p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
+              \]
+              <p>
+                For example, after <em>"Kumain ako..."</em>, here is how the exact same logits behave across temperatures:
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Next Token</th>
+                    <th class="num">\(T = 0\)</th>
+                    <th class="num">\(T = 0.8\)</th>
+                    <th class="num">\(T = 1\)</th>
+                    <th class="num">\(T = 5\)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>nang</code></td>
+                    <td class="num">1.0000</td>
+                    <td class="num">0.8797</td>
+                    <td class="num">0.8000</td>
+                    <td class="num">0.3363</td>
+                  </tr>
+                  <tr>
+                    <td><code>ng</code></td>
+                    <td class="num">0.0000</td>
+                    <td class="num">0.0654</td>
+                    <td class="num">0.1000</td>
+                    <td class="num">0.2218</td>
+                  </tr>
+                  <tr>
+                    <td><code>kanina</code></td>
+                    <td class="num">0.0000</td>
+                    <td class="num">0.0275</td>
+                    <td class="num">0.0500</td>
+                    <td class="num">0.1931</td>
+                  </tr>
+                  <tr>
+                    <td><code>sa</code></td>
+                    <td class="num">0.0000</td>
+                    <td class="num">0.0274</td>
+                    <td class="num">0.0499</td>
+                    <td class="num">0.1930</td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;END&gt;</code></td>
+                    <td class="num">0.0000</td>
+                    <td class="num">0.0000</td>
+                    <td class="num">0.0001</td>
+                    <td class="num">0.0557</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                Raising \(T &gt; 1\) flattens the curve toward uniform (pushing <code>&lt;END&gt;</code> from 0.01% to 5.57%), while \(T &lt; 1\) sharpens it around top candidates. In practice, we pair \(T = 0.8\) with <strong>top-p (nucleus) sampling</strong> (\(p = 0.95\)), keeping only the top tokens summing to 95% probability and dropping tiny tail tokens like <code>&lt;END&gt;</code> completely.
+              </p>
+            </td>
+          </tr>
+        </table>
         <h2>References</h2>
         <div id="references-content">
           <table>
