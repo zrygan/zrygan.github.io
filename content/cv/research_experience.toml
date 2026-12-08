@@ -34,7 +34,7 @@ tags = ['Reducible Loss', 'Data Selection', 'G2P', 'ByT5']
 text = '''
 **Reducible-Loss Data Selection for Filipino Grapheme-to-Phoneme Models**
 
-Independent project · [Code](https://github.com/zrygan/tgl-g2p-rhl) · Model ([HF](https://huggingface.co/zrygan/tgl-g2p-byt5), DOI [10.57967/hf/12230](https://doi.org/10.57967/hf/12230)) · Write-up: [Part 1](https://zrygan.github.io/pages/blog/zrygan_0003.html), [Part 2](https://zrygan.github.io/pages/blog/zrygan_0004.html)
+Independent project · [Code](https://github.com/zrygan/tgl-g2p-rhl) · [Model](https://huggingface.co/zrygan/byt5-small-tgl-g2p/) · Write-up: [Part 1](https://zrygan.github.io/pages/blog/zrygan_0003.html), [Part 2](https://zrygan.github.io/pages/blog/zrygan_0004.html)
 
 - Fine-tuned [ByT5-small](https://huggingface.co/google/byt5-small) for Filipino grapheme-to-phoneme conversion on 22,205 WikiPron words, reaching 1.20% multi-reference phoneme error rate on 3,446 test words (1.12% on the original 1,824-word subset, mean of three seeds), against 3.88% for my earlier 1.9M-parameter [Transformer trained from scratch](https://github.com/Mango-Cats/ginger).
 - Tested reducible-loss data selection (via cross-fitted holdout models) in a continued fine-tuning setup: training on the top 20% of rows matched an equal-step all-data control (1.13% vs. 1.12% on 3,446 test words; 1.05% vs. 1.04% on the 1,824-word subset, 95% CI −0.09 to +0.11), as 89–93% of top-reducible-loss rows were multi-pronunciation spellings (vs. 13% of the training set).
