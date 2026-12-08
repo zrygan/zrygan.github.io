@@ -2,6 +2,16 @@
 # so update them whenever a publication is added or reordered.
 
 [[entry]]
+date = 'Jul 2025–'
+text = '''
+**Research Associate**
+
+Center for Language Technologies, De La Salle University · Manila, Philippines
+
+*Advisor*: Nathaniel Oco
+'''
+
+[[entry]]
 date = 'Aug 2026–Dec 2026'
 tags = ['Post-Training', 'LoRA', 'DPO', 'GRPO', 'Filipino GEC']
 text = '''
