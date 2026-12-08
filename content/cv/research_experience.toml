@@ -19,7 +19,7 @@ tags = ['Post-Training', 'LoRA', 'DPO', 'GRPO', 'Filipino GEC']
 text = '''
 **LLM Post-Training for Filipino Grammatical Error Correction**
 
-Independent project · [Code](https://github.com/zrygan/sailor2-fil-gec) · [Write-up](https://zrygan.github.io/pages/blog/zrygan_0005.html)
+Independent project · [Code](https://github.com/zrygan/sailor2-fil-gec) · [Model](https://huggingface.co/zrygan/sailor2-1b-fil-gec-lora) · [Write-up](https://zrygan.github.io/pages/blog/zrygan_0005.html)
 
 - Fine-tuned [Sailor2-1B](https://huggingface.co/sail/Sailor2-1B) on 50,000 Tagalog sentences with LoRA SFT, reaching 0.9203 F<sub>0.5</sub> (6.50% false alarms) on a 2,000-sentence synthetic test set and outperforming 5-shot prompting (0.1812) and rule baselines modeled on my earlier [LanguageTool rules](https://github.com/zrygan/LanguageTool-Case-Study) (0.6825; 0.7736 with gold POS on UD Tagalog).
 - Benchmarked on-policy DPO and verifiable-reward GRPO, achieving 0.9013 and 0.9167 F<sub>0.5</sub> on the synthetic test set.
