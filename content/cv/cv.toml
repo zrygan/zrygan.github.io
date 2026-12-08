@@ -46,6 +46,10 @@ label = 'GitHub'
 value = '[zrygan](https://github.com/zrygan)'
 
 [[contact]]
+label = 'Hugging Face'
+value = '[zrygan](https://huggingface.co/zrygan)'
+
+[[contact]]
 label = 'Google Scholar'
 value = '[Link](https://scholar.google.com/citations?user=tGIiReAAAAAJ&hl=en)'
 
