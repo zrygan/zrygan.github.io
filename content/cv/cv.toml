@@ -42,13 +42,10 @@ label = 'Location'
 value = 'Manila, PH / New York, NY'
 
 [[contact]]
-label = 'GH'
-value = '[zrygan](https://github.com/zrygan)'
+value = '[GitHub](https://github.com/zrygan)'
 
 [[contact]]
-label = 'HF'
-value = '[zrygan](https://huggingface.co/zrygan)'
+value = '[Hugging Face](https://huggingface.co/zrygan)'
 
 [[contact]]
-label = 'LI'
-value = '[zrygan](https://www.linkedin.com/in/zrygan/)'
+value = '[LinkedIn](https://www.linkedin.com/in/zrygan/)'

@@ -7,10 +7,10 @@ const inline = (text) => marked.parseInline(text.trim());
 
 function header({ name, contact = [] }) {
   const items = contact
-    .map(
-      ({ label, value }) =>
-        `<div class="contact-item"><span class="clabel">${label}:</span> ${inline(value)}</div>`
-    )
+    .map(({ label, value }) => {
+      const prefix = label ? `<span class="clabel">${label}:</span> ` : "";
+      return `<div class="contact-item">${prefix}${inline(value)}</div>`;
+    })
     .join("");
 
   return `<header>
