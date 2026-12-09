@@ -1,12 +1,6 @@
 labels = true  # dates are used as category names
 
 [[entry]]
-date = 'Computer Science'
-text = '''
-Algorithms, Automata Theory, Data Structures, Geometry, Formal Languages, Machine Learning
-'''
-
-[[entry]]
 date = 'Programming'
 text = 'C, C++, Go, OCaml, Python, Java, Kotlin, Rust'
 
@@ -17,9 +11,3 @@ text = 'PyTorch, Hugging Face Transformers, PEFT, TRL'
 [[entry]]
 date = 'Other Programming'
 text = 'CSS, HTML, LaTeX, Typst'
-
-[[entry]]
-date = 'Miscellaneous'
-text = '''
-Problem Solving, Research, Technical Writing, Tutoring, Science Communication
-'''
