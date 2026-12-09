@@ -56,11 +56,13 @@ window.addEventListener("click", function (e) {
   function updateFooter() {
     if (!footerEl) footerEl = document.querySelector('.print-footer-text');
     if (!footerEl) return;
-    // Letter paper: 11 in. @page margins: 0.75 in top + 0.75 in bottom.
+    // Letter paper: 11 in. @page margins: 0.5 in top + 0.5 in bottom.
     // Use 96 px/in as the baseline screen resolution estimate.
-    const contentPerPagePx = (11 - 0.75 - 0.75) * 96;
+    const contentPerPagePx = (11 - 0.5 - 0.5) * 96;
     let height = document.documentElement.scrollHeight;
-    document.querySelectorAll(".print-skip").forEach((s) => (height -= s.offsetHeight));
+    document.querySelectorAll(".print-skip").forEach((s) => {
+      if (!s.parentElement?.closest(".print-skip")) height -= s.offsetHeight;
+    });
     const total = Math.max(1, Math.ceil(height / contentPerPagePx));
     footerEl.textContent = `of ${total}`;
   }
@@ -109,6 +111,15 @@ window.addEventListener("keydown", function (e) {
   }
 });
 
+function entryPrintLabel(el) {
+  const title = el.querySelector("strong, b")?.textContent?.trim();
+  if (title) return title;
+  const date = el.querySelector(".entry-date")?.textContent?.trim();
+  if (date) return date;
+  const text = el.textContent.trim();
+  return text.length > 60 ? `${text.slice(0, 57)}...` : text;
+}
+
 function buildPrintOptions() {
   document.querySelectorAll("section").forEach((section) => {
     const h2 = section.querySelector("h2");
@@ -118,12 +129,34 @@ function buildPrintOptions() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = true;
-    box.addEventListener("change", () => {
-      section.classList.toggle("print-skip", !box.checked);
-    });
-
     label.append(box, h2.textContent);
     printSections.appendChild(label);
+
+    const entries = [...section.querySelectorAll(".entry-row, .pub-list > li")];
+    if (entries.length > 1) {
+      const sublist = document.createElement("div");
+      sublist.className = "print-sublist";
+      entries.forEach((entry) => {
+        const subLabel = document.createElement("label");
+        const subBox = document.createElement("input");
+        subBox.type = "checkbox";
+        subBox.checked = true;
+        subBox.addEventListener("change", () => {
+          entry.classList.toggle("print-skip", !subBox.checked);
+        });
+        subLabel.append(subBox, entryPrintLabel(entry));
+        sublist.appendChild(subLabel);
+      });
+      box.addEventListener("change", () => {
+        section.classList.toggle("print-skip", !box.checked);
+        sublist.classList.toggle("disabled", !box.checked);
+      });
+      printSections.appendChild(sublist);
+    } else {
+      box.addEventListener("change", () => {
+        section.classList.toggle("print-skip", !box.checked);
+      });
+    }
   });
 }
 

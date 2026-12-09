@@ -223,7 +223,7 @@ section { display: block; }
   border-top-color: var(--glass-highlight);
   border-radius: var(--r-lg);
   padding: var(--sp-8);
-  width: min(320px, 90vw);
+  width: min(460px, 92vw);
   position: relative;
   animation: modalFadeIn var(--t-base) both;
   box-shadow:
@@ -257,19 +257,37 @@ section { display: block; }
 
 .print-list {
   margin: var(--sp-5) 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: var(--sp-2);
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
 }
 .print-list label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--sp-2);
   font-size: 0.88rem;
   color: var(--clr-accent-light);
   cursor: pointer;
 }
-.print-list input { accent-color: var(--clr-accent); cursor: pointer; }
+.print-list input { accent-color: var(--clr-accent); cursor: pointer; margin-top: 3px; flex-shrink: 0; }
+.print-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: var(--sp-5);
+  margin-bottom: var(--sp-1);
+}
+.print-sublist label {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.print-sublist.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
 
 /* BUTTONS */
 .back-home-btn,
@@ -325,7 +343,7 @@ section { display: block; }
 
 /* PRINT */
 @page {
-  margin: 0.75in 1in;
+  margin: 0.5in 0.65in;
   @bottom-center {
     content: counter(page) " of " counter(pages);
     font-family: 'Inter', Helvetica, Arial, sans-serif;
@@ -341,7 +359,7 @@ section { display: block; }
     .print-footer {
       display: block;
       position: fixed;
-      bottom: 0.32in;
+      bottom: 0.2in;
       left: 0;
       right: 0;
       text-align: center;
@@ -367,8 +385,8 @@ section { display: block; }
     max-width: 100% !important;
     color: #000 !important;
     background: #fff !important;
-    font-size: 10pt !important;
-    line-height: 1.45 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -422,7 +440,7 @@ section { display: block; }
 
   .section-row {
     display: block !important;
-    margin-top: 9pt !important;
+    margin-top: 7pt !important;
   }
 
   .section-label {
@@ -457,18 +475,18 @@ section { display: block; }
     width: 100% !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
-    margin-bottom: 5pt !important;
+    margin-bottom: 4pt !important;
   }
 
   .entry-date {
     display: table-cell !important;
-    width: 58pt !important;
+    width: 54pt !important;
     vertical-align: top !important;
     text-align: right !important;
     padding-right: 8pt !important;
-    font-size: 9pt !important;
+    font-size: 8.5pt !important;
     color: #333 !important;
-    line-height: 1.45 !important;
+    line-height: 1.35 !important;
     word-break: break-word !important;
   }
 
@@ -476,7 +494,7 @@ section { display: block; }
   .date-part { display: block; white-space: nowrap; }
 
   /* category names (Skills) need more room than dates */
-  .entry-label { width: 108pt !important; font-style: italic !important; font-size: 10pt !important; }
+  .entry-label { width: 102pt !important; font-style: italic !important; font-size: 9.5pt !important; }
 
   .entry-content { display: table-cell !important; vertical-align: top !important; }
 
@@ -488,8 +506,8 @@ section { display: block; }
   .entry-content i,
   .entry-content em,
   .entry-content span {
-    font-size: 10pt !important;
-    line-height: 1.45 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
     color: #000 !important;
   }
 
@@ -504,9 +522,9 @@ section { display: block; }
 
   .entry-tags {
     display: block !important;
-    margin: 1pt 0 3pt 0 !important;
-    font-size: 8.5pt !important;
-    line-height: 1.35 !important;
+    margin: 1pt 0 2pt 0 !important;
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
     color: #444 !important;
   }
 
@@ -523,8 +541,8 @@ section { display: block; }
     border-radius: 0 !important;
     opacity: 1 !important;
     font-family: inherit !important;
-    font-size: 8.5pt !important;
-    line-height: 1.35 !important;
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
     color: #444 !important;
   }
 
@@ -535,9 +553,9 @@ section { display: block; }
   .pub-list { margin: 0 !important; padding-left: 14pt !important; }
 
   .pub-list li {
-    font-size: 10pt !important;
-    line-height: 1.45 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
     color: #000 !important;
-    margin-bottom: 4pt !important;
+    margin-bottom: 3pt !important;
   }
 }
