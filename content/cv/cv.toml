@@ -26,19 +26,19 @@ sections = [
 ]
 
 [[contact]]
-label = 'E-Mail'
 value = '[zr.gntn@gmail.com](mailto:zr.gntn@gmail.com)'
 
 [[contact]]
-label = 'Web'
+value = 'Manila, PH / New York, NY'
+
+[[contact]]
 value = '[zrygan.github.io](https://zrygan.github.io/)'
 
 [[contact]]
 value = '[ORCID](https://orcid.org/0009-0002-3266-5384)'
 
 [[contact]]
-label = 'Location'
-value = 'Manila, PH / New York, NY'
+value = '[Google Scholar](https://scholar.google.com/citations?user=tGIiReAAAAAJ&hl=en&authuser=1)'
 
 [[contact]]
 value = '[GitHub](https://github.com/zrygan)'
