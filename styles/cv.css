@@ -382,11 +382,13 @@ section { display: block; }
   }
 
   body {
+    --font-sans: 'Inter Tight', 'Inter', Helvetica, Arial, sans-serif;
     max-width: 100% !important;
+    font-family: var(--font-sans) !important;
     color: #000 !important;
     background: #fff !important;
     font-size: 9.5pt !important;
-    line-height: 1.35 !important;
+    line-height: 1.18 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -486,7 +488,7 @@ section { display: block; }
     padding-right: 8pt !important;
     font-size: 8.5pt !important;
     color: #333 !important;
-    line-height: 1.35 !important;
+    line-height: 1.18 !important;
     word-break: break-word !important;
   }
 
@@ -507,7 +509,7 @@ section { display: block; }
   .entry-content em,
   .entry-content span {
     font-size: 9.5pt !important;
-    line-height: 1.35 !important;
+    line-height: 1.18 !important;
     color: #000 !important;
   }
 
@@ -524,7 +526,7 @@ section { display: block; }
     display: block !important;
     margin: 1pt 0 2pt 0 !important;
     font-size: 8pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.15 !important;
     color: #444 !important;
   }
 
@@ -542,7 +544,7 @@ section { display: block; }
     opacity: 1 !important;
     font-family: inherit !important;
     font-size: 8pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.15 !important;
     color: #444 !important;
   }
 
@@ -554,7 +556,7 @@ section { display: block; }
 
   .pub-list li {
     font-size: 8.5pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.15 !important;
     color: #333 !important;
     margin-bottom: 3pt !important;
   }
