@@ -1,7 +1,7 @@
 /* 
    Current stack:
-     Sans: Inter          (body text, UI — Helvetica alternative)
-     Mono: Fragment Mono  (code, timestamps — Helvetica-adjacent mono)
+     Sans:  Inter        (body text, UI — Helvetica alternative)
+     Tight: Inter Tight  (dates, timestamps, compact labels)
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');

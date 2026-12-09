@@ -19,7 +19,7 @@
   --clr-on-accent:     #ffffff;   
 
   --font-sans:  'Inter', Helvetica, Arial, sans-serif;
-  --font-mono:  'Fragment Mono', 'Courier New', monospace;
+  --font-tight: 'Inter Tight', 'Inter', Helvetica, Arial, sans-serif;
 
   --sp-1:  0.25rem;   /*  4 px */
   --sp-2:  0.5rem;    /*  8 px */

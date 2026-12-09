@@ -50,6 +50,7 @@ h1.post-title {
   color: var(--blog-text);
 }
 .post-date, .post-tags { margin: var(--sp-1) 0; }
+.post-date { font-family: var(--font-tight); }
 .main-keyword { text-underline-offset: 3px; }
 
 /* ── Section headings ─────────────────────────────────────── */
@@ -150,7 +151,7 @@ pre {
   margin: var(--sp-6) 0;
 }
 pre code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   word-spacing: normal;
   white-space: pre;
   background: transparent;
@@ -232,7 +233,7 @@ pre code {
 }
 
 .modal-content td:first-child {
-  font-family: var(--font-mono);
+  font-family: var(--font-tight);
   font-size: 0.78rem;
   color: var(--blog-text);
   white-space: nowrap;

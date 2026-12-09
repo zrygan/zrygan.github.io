@@ -219,7 +219,7 @@ html, body {
 .time {
   margin: 0;
   font-size: 0.85rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-tight);
   color: var(--clr-text);
   letter-spacing: 0.03em;
 }
@@ -267,7 +267,7 @@ html, body {
 
 .event-table th {
   text-align: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-tight);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.07em;
@@ -277,7 +277,7 @@ html, body {
 .event-table td:first-child {
   text-align: right;
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-tight);
   font-size: 0.85rem;
   color: var(--clr-text);
 }

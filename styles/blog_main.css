@@ -174,7 +174,7 @@ body {
 .blog-title a:hover { color: var(--clr-accent-compl); text-decoration: none; }
 
 .blog-date {
-  font-family: var(--font-sans);
+  font-family: var(--font-tight);
   font-size: 0.78rem;
   color: var(--cv-text);
   margin-bottom: var(--sp-2);
@@ -215,7 +215,7 @@ body {
 }
 
 .loading, .no-results {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--cv-text);
   text-align: center;

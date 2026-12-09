@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -35,7 +35,7 @@
         --blog-border:       rgba(0, 82, 255, 0.26);
 
         --font-sans:  'Inter', Helvetica, Arial, sans-serif;
-        --font-mono:  'Fragment Mono', 'Courier New', monospace;
+        --font-tight: 'Inter Tight', 'Inter', Helvetica, Arial, sans-serif;
 
         --sp-1:  0.25rem;
         --sp-2:  0.5rem;
@@ -185,7 +185,7 @@
       a:hover { color: var(--clr-accent-compl); text-decoration: underline; }
 
       code {
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-size: 0.86em;
         background: var(--clr-accent-dim);
         color: var(--blog-text);
@@ -203,7 +203,7 @@
         margin: var(--sp-5) 0;
       }
       pre code {
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-size: 0.84rem;
         white-space: pre;
         background: transparent;
@@ -313,7 +313,7 @@
       .modal-content table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
       .modal-content td { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; vertical-align: top; }
       .modal-content td:first-child {
-        font-family: var(--font-mono);
+        font-family: var(--font-tight);
         font-size: 0.78rem;
         color: var(--blog-muted);
         white-space: nowrap;
