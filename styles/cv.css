@@ -416,7 +416,7 @@ section { display: block; }
     --print-lh: 1;
   }
 
-  a { color: #000 !important; text-decoration: none !important; }
+  a { color: var(--clr-accent) !important; text-decoration: none !important; }
 
   .container { width: 100% !important; margin: 0 !important; padding: 0 !important; }
 
