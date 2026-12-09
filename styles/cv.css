@@ -502,6 +502,36 @@ section { display: block; }
 
   .entry-note { margin-bottom: 4pt !important; }
 
+  .entry-tags {
+    display: block !important;
+    margin: 1pt 0 3pt 0 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #444 !important;
+  }
+
+  .entry-tags::before {
+    content: "Keywords: ";
+    font-weight: 600;
+  }
+
+  .entry-content .entry-tag {
+    display: inline !important;
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    font-family: inherit !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #444 !important;
+  }
+
+  .entry-content .entry-tag:not(:last-child)::after {
+    content: ", ";
+  }
+
   .pub-list { margin: 0 !important; padding-left: 14pt !important; }
 
   .pub-list li {
