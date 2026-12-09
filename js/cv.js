@@ -91,6 +91,12 @@ document.getElementById("print-btn").addEventListener("click", function (e) {
 
 document.getElementById("closePrintModal").addEventListener("click", closePrintModal);
 
+document.querySelectorAll('input[name="print-spacing"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    document.body.classList.toggle("print-tight", radio.value === "1");
+  });
+});
+
 document.getElementById("print-confirm").addEventListener("click", function () {
   closePrintModal();
   window.print();
