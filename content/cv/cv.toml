@@ -34,8 +34,7 @@ label = 'Web'
 value = '[zrygan.github.io](https://zrygan.github.io/)'
 
 [[contact]]
-label = 'ORCID'
-value = '[0009-0002-3266-5384](https://orcid.org/0009-0002-3266-5384)'
+value = '[ORCID](https://orcid.org/0009-0002-3266-5384)'
 
 [[contact]]
 label = 'Location'
